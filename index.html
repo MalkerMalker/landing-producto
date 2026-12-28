@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oferta Especial — Envío Rápido a Todo Chile</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --accent: #0f172a;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --wa: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 0 25px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Barra superior */
+    .top-bar {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      letter-spacing: 0.2px;
+    }
+
+    section {
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-media {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #e2e8f0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price-old {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 1rem;
+    }
+
+    .price-now {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .discount-tag {
+      background: #fee2e2;
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-wa {
+      background: #111827;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    /* Beneficios */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .benefits-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .benefit-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .benefit-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .benefit-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Demostración */
+    .demo-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .demo-item img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 6px;
+      background: #e2e8f0;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .demo-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Selector de Ofertas */
+    .bundle-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .bundle-option.active {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    .bundle-badge {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .bundle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bundle-left input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+    }
+
+    .bundle-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .bundle-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .bundle-price {
+      text-align: right;
+    }
+
+    .bundle-price .now {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .bundle-price .old {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Reseñas */
+    .rating-summary {
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .review-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .review-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Botón flotante WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--wa);
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 99;
+    }
+
+    /* Modal Políticas */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .modal-content h3 {
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Barra superior -->
+    <div class="top-bar">
+      Envío rápido a todo Chile | Pago seguro con Mercado Pago o Contra Entrega
+    </div>
+
+    <!-- 2. Hero -->
+    <section>
+      <span class="badge">Más vendido esta semana</span>
+      <h1 id="heroTitle">Elimina el problema diario en minutos desde casa</h1>
+      <p class="subtitle" id="heroSubtitle">
+        Diseño práctico, resultados desde el primer uso y despacho directo a tu puerta en todo Chile.
+      </p>
+
+      <div class="hero-media">
+        <img id="heroImg" src="https://placehold.co/800x600/e2e8f0/0f172a?text=Foto+Principal+del+Producto" alt="Producto principal" />
+      </div>
+
+      <div class="price-row">
+        <span class="price-old" id="heroOldPrice">$39.990</span>
+        <span class="price-now" id="heroPrice">$24.990</span>
+        <span class="discount-tag">OFERTA</span>
+      </div>
+
+      <a href="#ofertas" class="btn btn-primary">Comprar ahora — Envío incluido</a>
+    </section>
+
+    <!-- 3. Beneficios -->
+    <section>
+      <h2 class="section-title">¿Por qué todo el mundo lo está eligiendo?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <strong>Resultados desde el primer uso</strong>
+          <span>Pensado para resolver una molestia cotidiana de forma simple y rápida.</span>
+        </div>
+        <div class="benefit-card">
+          <strong>Sin instalaciones complicadas</strong>
+          <span>Lo sacas de la caja y está listo para usar en segundos.</span>
+        </div>
+        <div class="benefit-card">
+          <strong>Compacto y duradero</strong>
+          <span>Materiales resistentes para llevarlo contigo o guardarlo sin ocupar espacio.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Demostración -->
+    <section>
+      <h2 class="section-title">Míralo en acción</h2>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <img src="https://placehold.co/800x500/e2e8f0/0f172a?text=Escena+de+Uso+1" alt="Demostración 1" />
+          <p>Fácil de usar en cualquier momento del día.</p>
+        </div>
+        <div class="demo-item">
+          <img src="https://placehold.co/800x500/e2e8f0/0f172a?text=Escena+de+Uso+2" alt="Demostración 2" />
+          <p>Ideal para casa, oficina o para regalar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selector de Ofertas / Bundles -->
+    <section id="ofertas">
+      <h2 class="section-title">Elige tu oferta</h2>
+
+      <div class="bundle-option" data-qty="1" onclick="selectBundle(1)">
+        <div class="bundle-left">
+          <input type="radio" name="bundle" id="b1" />
+          <div>
+            <div class="bundle-title">1 Unidad</div>
+            <div class="bundle-sub">Envío estándar a todo Chile</div>
+          </div>
+        </div>
+        <div class="bundle-price">
+          <div class="old" id="b1Old">$39.990</div>
+          <div class="now" id="b1Price">$24.990</div>
+        </div>
+      </div>
+
+      <div class="bundle-option active" data-qty="2" onclick="selectBundle(2)">
+        <span class="bundle-badge">MÁS VENDIDA</span>
+        <div class="bundle-left">
+          <input type="radio" name="bundle" id="b2" checked />
+          <div>
+            <div class="bundle-title">2 Unidades (Pack Ahorro)</div>
+            <div class="bundle-sub">Ahorras $10.000 + Envío prioritario</div>
+          </div>
+        </div>
+        <div class="bundle-price">
+          <div class="old" id="b2Old">$79.980</div>
+          <div class="now" id="b2Price">$39.990</div>
+        </div>
+      </div>
+
+      <a id="payBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 14px;">
+        Pagar con tarjeta / Webpay — $39.990
+      </a>
+      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+        Pedir por WhatsApp / Pago al recibir
+      </a>
+    </section>
+
+    <!-- 6. Reseñas -->
+    <section>
+      <h2 class="section-title">Lo que dicen quienes ya compraron</h2>
+      <div class="rating-summary">
+        <div class="stars">★★★★★</div>
+        <span><strong>4.8 / 5</strong> basado en compradores verificados</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span>Camila R. — Santiago</span>
+          <span style="color:#f59e0b;">★★★★★</span>
+        </div>
+        <p class="review-text">Llegó en 3 días hábiles, tal cual como se ve en los videos. Muy buena calidad y cumple perfecto.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span>Felipe M. — Concepción</span>
+          <span style="color:#f59e0b;">★★★★★</span>
+        </div>
+        <p class="review-text">Lo pedí con pago al recibir por WhatsApp y fue súper rápido. Terminé comprando el pack de 2 para regalar uno.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span>Javiera T. — Viña del Mar</span>
+          <span style="color:#f59e0b;">★★★★☆</span>
+        </div>
+        <p class="review-text">Súper práctico y llegó bien embalado. La atención por WhatsApp respondió altiro mis dudas del envío.</p>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section>
+      <h2 class="section-title">Preguntas frecuentes</h2>
+
+      <details>
+        <summary>¿Cuánto tarda el envío?</summary>
+        <p>Despachamos en 24 horas hábiles. El tiempo de entrega habitual es de 2 a 5 días hábiles a todo Chile.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo puedo pagar?</summary>
+        <p>Puedes pagar online con tarjeta de débito o crédito a través de Mercado Pago / Webpay, o coordinar pago al recibir por WhatsApp según disponibilidad de tu comuna.</p>
+      </details>
+
+      <details>
+        <summary>¿Tiene garantía?</summary>
+        <p>Sí, todos los pedidos cuentan con 30 días de garantía por fallas de fábrica o daños en el transporte.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo hago seguimiento a mi pedido?</summary>
+        <p>Apenas despachamos tu caja, te enviamos el número de seguimiento por WhatsApp o correo para que veas el recorrido en línea.</p>
+      </details>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer>
+      <p>Soporte: <span id="footerEmail">soporte@tutienda.cl</span></p>
+      <p style="margin-top: 6px;">
+        <a onclick="document.getElementById('policyModal').style.display='flex'">Políticas de envío y devolución</a>
+      </p>
+      <p style="margin-top: 10px;">© 2026 Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a id="waFloat" href="#" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    💬
+  </a>
+
+  <!-- Modal Políticas -->
+  <div id="policyModal" class="modal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-content">
+      <h3>Políticas de Envío y Devolución</h3>
+      <p>
+        Los pedidos se procesan dentro de las 24 horas hábiles posteriores a la confirmación del pago o del pedido contra entrega.
+        En caso de falla de fábrica dentro de los primeros 30 días desde la recepción, puedes solicitar cambio o reembolso escribiendo a nuestro correo de soporte o WhatsApp.
+      </p>
+      <button class="modal-close" onclick="document.getElementById('policyModal').style.display='none'">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN CENTRAL: Edita SOLO esto cuando elijas tu producto
+    // =========================================================
+    const PRODUCT_CONFIG = {
+      productName: "Producto Demo",
+      whatsappNumber: "56912345678", // Formato internacional sin + ni espacios
+      supportEmail: "soporte@tutienda.cl",
+      bundles: {
+        1: {
+          priceText: "$24.990",
+          oldPriceText: "$39.990",
+          paymentLink: "https://www.mercadopago.cl/" // Pega aquí tu link de pago de 1 unidad
+        },
+        2: {
+          priceText: "$39.990",
+          oldPriceText: "$79.980",
+          paymentLink: "https://www.mercadopago.cl/" // Pega aquí tu link de pago de 2 unidades
+        }
+      }
+    };
+
+    // Inicialización de datos
+    document.getElementById("footerEmail").textContent = PRODUCT_CONFIG.supportEmail;
+    document.getElementById("heroPrice").textContent = PRODUCT_CONFIG.bundles[1].priceText;
+    document.getElementById("heroOldPrice").textContent = PRODUCT_CONFIG.bundles[1].oldPriceText;
+    document.getElementById("b1Price").textContent = PRODUCT_CONFIG.bundles[1].priceText;
+    document.getElementById("b1Old").textContent = PRODUCT_CONFIG.bundles[1].oldPriceText;
+    document.getElementById("b2Price").textContent = PRODUCT_CONFIG.bundles[2].priceText;
+    document.getElementById("b2Old").textContent = PRODUCT_CONFIG.bundles[2].oldPriceText;
+
+    function buildWaLink(text) {
+      return `https://wa.me/${PRODUCT_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.getElementById("waFloat").href = buildWaLink(
+      `Hola, tengo una consulta sobre ${PRODUCT_CONFIG.productName}`
+    );
+
+    function selectBundle(qty) {
+      document.querySelectorAll(".bundle-option").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.qty) === qty);
+      });
+      document.getElementById(`b${qty}`).checked = true;
+
+      const selected = PRODUCT_CONFIG.bundles[qty];
+      const payBtn = document.getElementById("payBtn");
+      const waBtn = document.getElementById("waBtn");
+
+      payBtn.textContent = `Pagar con tarjeta / Webpay — ${selected.priceText}`;
+      payBtn.href = selected.paymentLink;
+
+      const label = qty === 1 ? "1 unidad" : "2 unidades (Pack Ahorro)";
+      waBtn.href = buildWaLink(
+        `Hola, quiero pedir ${label} de ${PRODUCT_CONFIG.productName} por ${selected.priceText}. ¿Tienen disponible para envío?`
+      );
+    }
+
+    // Por defecto selecciona la oferta de 2 unidades (más vendida)
+    selectBundle(2);
+  </script>
+</body>
+</html>
