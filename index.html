@@ -3,674 +3,963 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oferta Especial — Envío Rápido a Todo Chile</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #16a34a;
-      --primary-hover: #15803d;
-      --accent: #0f172a;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --wa: #25d366;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 90px;
-    }
-
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      background: var(--card);
-      min-height: 100vh;
-      box-shadow: 0 0 25px rgba(15, 23, 42, 0.06);
-    }
-
-    /* Barra superior */
-    .top-bar {
-      background: var(--accent);
-      color: #fff;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 9px 12px;
-      letter-spacing: 0.2px;
-    }
-
-    section {
-      padding: 20px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Hero */
-    .badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      line-height: 1.2;
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-    }
-
-    .hero-media {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background: #e2e8f0;
-      aspect-ratio: 4 / 3;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .price-old {
-      color: var(--muted);
-      text-decoration: line-through;
-      font-size: 1rem;
-    }
-
-    .price-now {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .discount-tag {
-      background: #fee2e2;
-      color: var(--danger);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      border: none;
-      border-radius: 10px;
-      padding: 15px 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-wa {
-      background: #111827;
-      color: #fff;
-      margin-top: 10px;
-    }
-
-    /* Beneficios */
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .benefits-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .benefit-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .benefit-card strong {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-    }
-
-    .benefit-card span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Demostración */
-    .demo-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .demo-item img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 6px;
-      background: #e2e8f0;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-
-    .demo-item p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Selector de Ofertas */
-    .bundle-option {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      position: relative;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .bundle-option.active {
-      border-color: var(--primary);
-      background: #f0fdf4;
-    }
-
-    .bundle-badge {
-      position: absolute;
-      top: -10px;
-      right: 12px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .bundle-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bundle-left input {
-      accent-color: var(--primary);
-      width: 18px;
-      height: 18px;
-    }
-
-    .bundle-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .bundle-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .bundle-price {
-      text-align: right;
-    }
-
-    .bundle-price .now {
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .bundle-price .old {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    /* Reseñas */
-    .rating-summary {
-      text-align: center;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .stars {
-      color: #f59e0b;
-      font-size: 1.1rem;
-      letter-spacing: 1px;
-    }
-
-    .review-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .review-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .review-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* FAQ */
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      background: #fff;
-    }
-
-    summary {
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    summary::after {
-      content: "+";
-      font-size: 1.2rem;
-      color: var(--muted);
-    }
-
-    details[open] summary::after {
-      content: "−";
-    }
-
-    details p {
-      margin-top: 8px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      padding: 20px 18px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--text);
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* Botón flotante WhatsApp */
-    .wa-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--wa);
-      color: #fff;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
-      z-index: 99;
-    }
-
-    /* Modal Políticas */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1000;
-    }
-
-    .modal-content {
-      background: #fff;
-      max-width: 460px;
-      width: 100%;
-      border-radius: 12px;
-      padding: 20px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .modal-content h3 {
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .modal-close {
-      margin-top: 14px;
-      width: 100%;
-      padding: 10px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- 1. Barra superior -->
-    <div class="top-bar">
-      Envío rápido a todo Chile | Pago seguro con Mercado Pago o Contra Entrega
-    </div>
-
-    <!-- 2. Hero -->
-    <section>
-      <span class="badge">Más vendido esta semana</span>
-      <h1 id="heroTitle">Elimina el problema diario en minutos desde casa</h1>
-      <p class="subtitle" id="heroSubtitle">
-        Diseño práctico, resultados desde el primer uso y despacho directo a tu puerta en todo Chile.
-      </p>
-
-      <div class="hero-media">
-        <img id="heroImg" src="https://placehold.co/800x600/e2e8f0/0f172a?text=Foto+Principal+del+Producto" alt="Producto principal" />
-      </div>
-
-      <div class="price-row">
-        <span class="price-old" id="heroOldPrice">$39.990</span>
-        <span class="price-now" id="heroPrice">$24.990</span>
-        <span class="discount-tag">OFERTA</span>
-      </div>
-
-      <a href="#ofertas" class="btn btn-primary">Comprar ahora — Envío incluido</a>
-    </section>
-
-    <!-- 3. Beneficios -->
-    <section>
-      <h2 class="section-title">¿Por qué todo el mundo lo está eligiendo?</h2>
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <strong>Resultados desde el primer uso</strong>
-          <span>Pensado para resolver una molestia cotidiana de forma simple y rápida.</span>
-        </div>
-        <div class="benefit-card">
-          <strong>Sin instalaciones complicadas</strong>
-          <span>Lo sacas de la caja y está listo para usar en segundos.</span>
-        </div>
-        <div class="benefit-card">
-          <strong>Compacto y duradero</strong>
-          <span>Materiales resistentes para llevarlo contigo o guardarlo sin ocupar espacio.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Demostración -->
-    <section>
-      <h2 class="section-title">Míralo en acción</h2>
-      <div class="demo-grid">
-        <div class="demo-item">
-          <img src="https://placehold.co/800x500/e2e8f0/0f172a?text=Escena+de+Uso+1" alt="Demostración 1" />
-          <p>Fácil de usar en cualquier momento del día.</p>
-        </div>
-        <div class="demo-item">
-          <img src="https://placehold.co/800x500/e2e8f0/0f172a?text=Escena+de+Uso+2" alt="Demostración 2" />
-          <p>Ideal para casa, oficina o para regalar.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Selector de Ofertas / Bundles -->
-    <section id="ofertas">
-      <h2 class="section-title">Elige tu oferta</h2>
-
-      <div class="bundle-option" data-qty="1" onclick="selectBundle(1)">
-        <div class="bundle-left">
-          <input type="radio" name="bundle" id="b1" />
-          <div>
-            <div class="bundle-title">1 Unidad</div>
-            <div class="bundle-sub">Envío estándar a todo Chile</div>
-          </div>
-        </div>
-        <div class="bundle-price">
-          <div class="old" id="b1Old">$39.990</div>
-          <div class="now" id="b1Price">$24.990</div>
-        </div>
-      </div>
-
-      <div class="bundle-option active" data-qty="2" onclick="selectBundle(2)">
-        <span class="bundle-badge">MÁS VENDIDA</span>
-        <div class="bundle-left">
-          <input type="radio" name="bundle" id="b2" checked />
-          <div>
-            <div class="bundle-title">2 Unidades (Pack Ahorro)</div>
-            <div class="bundle-sub">Ahorras $10.000 + Envío prioritario</div>
-          </div>
-        </div>
-        <div class="bundle-price">
-          <div class="old" id="b2Old">$79.980</div>
-          <div class="now" id="b2Price">$39.990</div>
-        </div>
-      </div>
-
-      <a id="payBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 14px;">
-        Pagar con tarjeta / Webpay — $39.990
-      </a>
-      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">
-        Pedir por WhatsApp / Pago al recibir
-      </a>
-    </section>
-
-    <!-- 6. Reseñas -->
-    <section>
-      <h2 class="section-title">Lo que dicen quienes ya compraron</h2>
-      <div class="rating-summary">
-        <div class="stars">★★★★★</div>
-        <span><strong>4.8 / 5</strong> basado en compradores verificados</span>
-      </div>
-
-      <div class="review-card">
-        <div class="review-header">
-          <span>Camila R. — Santiago</span>
-          <span style="color:#f59e0b;">★★★★★</span>
-        </div>
-        <p class="review-text">Llegó en 3 días hábiles, tal cual como se ve en los videos. Muy buena calidad y cumple perfecto.</p>
-      </div>
-
-      <div class="review-card">
-        <div class="review-header">
-          <span>Felipe M. — Concepción</span>
-          <span style="color:#f59e0b;">★★★★★</span>
-        </div>
-        <p class="review-text">Lo pedí con pago al recibir por WhatsApp y fue súper rápido. Terminé comprando el pack de 2 para regalar uno.</p>
-      </div>
-
-      <div class="review-card">
-        <div class="review-header">
-          <span>Javiera T. — Viña del Mar</span>
-          <span style="color:#f59e0b;">★★★★☆</span>
-        </div>
-        <p class="review-text">Súper práctico y llegó bien embalado. La atención por WhatsApp respondió altiro mis dudas del envío.</p>
-      </div>
-    </section>
-
-    <!-- 7. FAQ -->
-    <section>
-      <h2 class="section-title">Preguntas frecuentes</h2>
-
-      <details>
-        <summary>¿Cuánto tarda el envío?</summary>
-        <p>Despachamos en 24 horas hábiles. El tiempo de entrega habitual es de 2 a 5 días hábiles a todo Chile.</p>
-      </details>
-
-      <details>
-        <summary>¿Cómo puedo pagar?</summary>
-        <p>Puedes pagar online con tarjeta de débito o crédito a través de Mercado Pago / Webpay, o coordinar pago al recibir por WhatsApp según disponibilidad de tu comuna.</p>
-      </details>
-
-      <details>
-        <summary>¿Tiene garantía?</summary>
-        <p>Sí, todos los pedidos cuentan con 30 días de garantía por fallas de fábrica o daños en el transporte.</p>
-      </details>
-
-      <details>
-        <summary>¿Cómo hago seguimiento a mi pedido?</summary>
-        <p>Apenas despachamos tu caja, te enviamos el número de seguimiento por WhatsApp o correo para que veas el recorrido en línea.</p>
-      </details>
-    </section>
-
-    <!-- 8. Footer -->
-    <footer>
-      <p>Soporte: <span id="footerEmail">soporte@tutienda.cl</span></p>
-      <p style="margin-top: 6px;">
-        <a onclick="document.getElementById('policyModal').style.display='flex'">Políticas de envío y devolución</a>
-      </p>
-      <p style="margin-top: 10px;">© 2026 Todos los derechos reservados.</p>
-    </footer>
-  </div>
-
-  <!-- Botón flotante WhatsApp -->
-  <a id="waFloat" href="#" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
-    💬
-  </a>
-
-  <!-- Modal Políticas -->
-  <div id="policyModal" class="modal" onclick="if(event.target === this) this.style.display='none'">
-    <div class="modal-content">
-      <h3>Políticas de Envío y Devolución</h3>
-      <p>
-        Los pedidos se procesan dentro de las 24 horas hábiles posteriores a la confirmación del pago o del pedido contra entrega.
-        En caso de falla de fábrica dentro de los primeros 30 días desde la recepción, puedes solicitar cambio o reembolso escribiendo a nuestro correo de soporte o WhatsApp.
-      </p>
-      <button class="modal-close" onclick="document.getElementById('policyModal').style.display='none'">Entendido</button>
-    </div>
-  </div>
-
+  <title>Kaliber — Catálogo de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // =========================================================
-    // CONFIGURACIÓN CENTRAL: Edita SOLO esto cuando elijas tu producto
-    // =========================================================
-    const PRODUCT_CONFIG = {
-      productName: "Producto Demo",
-      whatsappNumber: "56912345678", // Formato internacional sin + ni espacios
-      supportEmail: "soporte@tutienda.cl",
-      bundles: {
-        1: {
-          priceText: "$24.990",
-          oldPriceText: "$39.990",
-          paymentLink: "https://www.mercadopago.cl/" // Pega aquí tu link de pago de 1 unidad
-        },
-        2: {
-          priceText: "$39.990",
-          oldPriceText: "$79.980",
-          paymentLink: "https://www.mercadopago.cl/" // Pega aquí tu link de pago de 2 unidades
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#64748B',
+            line: '#E2E8F0',
+            surface: '#F8FAFC',
+            wa: '#16A34A',
+            waDark: '#15803D',
+            xmas: '#B91C1C',
+            xmasDark: '#7F1D1D',
+            gold: '#D97706'
+          }
         }
       }
     };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    /* Asegura que las fotos con fondo blanco no se corten nunca */
+    .product-img-box {
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    /* Transición suave para el acordeón de FAQ y garantías */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 360px;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-icon {
+      transition: transform 0.2s ease;
+    }
+    /* Oculta la barra de scroll horizontal en los filtros en móviles muy estrechos */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-    // Inicialización de datos
-    document.getElementById("footerEmail").textContent = PRODUCT_CONFIG.supportEmail;
-    document.getElementById("heroPrice").textContent = PRODUCT_CONFIG.bundles[1].priceText;
-    document.getElementById("heroOldPrice").textContent = PRODUCT_CONFIG.bundles[1].oldPriceText;
-    document.getElementById("b1Price").textContent = PRODUCT_CONFIG.bundles[1].priceText;
-    document.getElementById("b1Old").textContent = PRODUCT_CONFIG.bundles[1].oldPriceText;
-    document.getElementById("b2Price").textContent = PRODUCT_CONFIG.bundles[2].priceText;
-    document.getElementById("b2Old").textContent = PRODUCT_CONFIG.bundles[2].oldPriceText;
+  <!-- Barra superior fija de anuncio navideño -->
+  <div class="sticky top-0 z-40 bg-gradient-to-r from-xmasDark via-xmas to-xmasDark text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide shadow-sm">
+    🎄 ¡Ofertas Especiales de Navidad! Descuentos por tiempo limitado · <span class="underline decoration-amber-300 underline-offset-2">Envíos a todo Chile</span>
+  </div>
 
-    function buildWaLink(text) {
-      return `https://wa.me/${PRODUCT_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  <!-- Header minimalista -->
+  <header class="sticky top-[32px] sm:top-[36px] z-30 bg-white/95 backdrop-blur border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button onclick="showLobby()" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-ink flex items-center gap-2 focus:outline-none">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-xmas"></span>
+        Kaliber
+      </button>
+
+      <div class="flex items-center gap-3 sm:gap-5 text-sm">
+        <a href="#faq" onclick="goToFaq(event)" class="hidden sm:inline-block text-muted hover:text-ink font-medium transition-colors">
+          FAQ
+        </a>
+        <a href="mailto:kaliberchile@gmail.com" class="hidden md:inline-block text-muted hover:text-ink font-medium transition-colors">
+          kaliberchile@gmail.com
+        </a>
+        <a
+          id="header-wa-link"
+          href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20quiero%20aprovechar%20las%20ofertas%20de%20Navidad."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-wa hover:bg-waDark text-white font-semibold px-3.5 py-2 rounded-lg transition-colors text-xs sm:text-sm"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.06 21.85h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.98-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.92 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span class="hidden sm:inline">+56 9 3192 5956</span>
+          <span class="sm:hidden">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VISTA 1: LOBBY / CATÁLOGO ==================== -->
+    <section id="lobby-view" class="space-y-8 sm:space-y-10">
+
+      <!-- Banner promocional de Navidad (orientado a conversión) -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink via-slate-900 to-xmasDark text-white p-6 sm:p-8 shadow-md border border-slate-800">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-300/30 px-3 py-1 rounded-full">
+              🎄 Especial de Navidad · Hasta 30% OFF
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Regala tecnología y herramientas al mejor precio de la temporada
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Aprovecha nuestros descuentos navideños por tiempo limitado con <strong>envío a todo Chile</strong>, garantía de 10 días y atención inmediata por WhatsApp.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+            <a
+              href="#products-grid"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-ink font-display font-bold text-sm px-5 py-3 rounded-xl transition-colors shadow-sm"
+            >
+              Ver ofertas de Navidad
+            </a>
+            <div class="text-center text-[11px] text-amber-200 font-medium">
+              +135 clientes ya compraron en Kaliber
+            </div>
+          </div>
+        </div>
+        <!-- Detalle decorativo sutil -->
+        <div class="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-xmas/30 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-10 -bottom-12 w-40 h-40 rounded-full bg-amber-400/20 blur-3xl"></div>
+      </div>
+
+      <!-- Encabezado y filtros -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+            Catálogo de Navidad
+          </h2>
+          <p class="text-sm text-muted mt-1">Pide en segundos por WhatsApp y asegura tu regalo antes de que se agote.</p>
+        </div>
+        <div id="category-filters" class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar bg-white p-1.5 rounded-full border border-line shadow-sm w-fit max-w-full shrink-0">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+      <!-- Grilla de productos -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Bloque de redes sociales -->
+      <section class="bg-white border border-line rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-sm">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-ink border border-line px-2.5 py-0.5 rounded-full">
+            ✨ ¡Nuevo!
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
+            ¡Ahora tenemos redes sociales!
+          </h2>
+          <p class="text-sm text-muted">
+            Síguenos para ver novedades, reposiciones y ofertas de Navidad antes que nadie.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a
+            href="https://www.instagram.com/kaliberchile/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl border border-line bg-white hover:bg-gradient-to-r hover:from-pink-600 hover:to-purple-600 hover:text-white hover:border-transparent text-ink font-display font-bold text-sm transition-all shadow-sm"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram
+          </a>
+          <a
+            href="#"
+            onclick="event.preventDefault();"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl border border-line bg-white hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] text-ink font-display font-bold text-sm transition-all shadow-sm"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </a>
+        </div>
+      </section>
+
+      <!-- Preguntas frecuentes -->
+      <section id="faq" class="pt-6 border-t border-line">
+        <div class="w-full max-w-4xl">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-6">
+            Preguntas frecuentes
+          </h2>
+          <div id="faq-container-lobby" class="bg-white border border-line rounded-2xl divide-y divide-line">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VISTA 2: DETALLE DEL PRODUCTO ==================== -->
+    <section id="detail-view" class="hidden space-y-10">
+      <!-- Botón de regreso -->
+      <div class="flex items-center justify-between">
+        <button
+          onclick="showLobby()"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Volver al catálogo
+        </button>
+        <span id="detail-category-badge" class="text-xs font-semibold uppercase tracking-wider text-muted bg-white border border-line px-3 py-1 rounded-full"></span>
+      </div>
+
+      <!-- Layout 2 columnas en PC / 1 en móvil -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Columna izquierda: Imagen y confianza -->
+        <div class="lg:col-span-6 lg:sticky lg:top-28">
+          <div class="relative bg-white border border-line rounded-2xl p-4 sm:p-6 shadow-sm">
+            <span id="detail-discount-badge" class="absolute top-4 left-4 z-10 text-xs font-extrabold uppercase tracking-wider bg-xmas text-white px-3 py-1 rounded-full shadow-sm"></span>
+            <div class="product-img-box w-full h-72 sm:h-96 lg:h-[440px] rounded-xl overflow-hidden">
+              <img id="detail-img" src="" alt="" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+            <div class="bg-green-50 border border-green-200 rounded-xl p-3">
+              <p class="text-xs font-bold text-waDark flex items-center justify-center gap-1">
+                <span>🚚</span> Envío GRATIS
+              </p>
+              <p class="text-[11px] text-waDark/80 font-medium mt-0.5">Todo Chile</p>
+            </div>
+            <div class="bg-white border border-line rounded-xl p-3">
+              <p class="text-xs font-semibold text-ink">Garantía</p>
+              <p class="text-[11px] text-muted mt-0.5">10 días</p>
+            </div>
+            <div class="bg-white border border-line rounded-xl p-3">
+              <p class="text-xs font-semibold text-ink">Soporte</p>
+              <p class="text-[11px] text-muted mt-0.5">WhatsApp directo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Detalle, stock, selector de pack, CTA, specs y garantías -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="space-y-2">
+            <!-- Reseñas + compradores -->
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
+              <span id="detail-stars" class="text-amber-500 font-semibold"></span>
+              <a href="#reviews-section" class="text-muted hover:text-ink underline underline-offset-2 text-xs sm:text-sm">
+                (<span id="detail-review-count"></span> reseñas verificadas)
+              </a>
+              <span class="text-slate-300">·</span>
+              <span id="detail-buyers-pill" class="inline-flex items-center gap-1 text-xs font-semibold text-ink bg-slate-100 border border-line px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <h1 id="detail-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink leading-tight"></h1>
+            <p id="detail-subtitle" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+          </div>
+
+          <!-- Precio dinámico -->
+          <div class="flex flex-wrap items-baseline gap-3">
+            <span id="detail-price" class="font-display text-3xl sm:text-4xl font-extrabold text-ink"></span>
+            <span id="detail-compare" class="text-base text-muted line-through"></span>
+            <span id="detail-saving" class="text-xs font-bold text-wa bg-green-50 border border-green-200 px-2.5 py-1 rounded-full"></span>
+          </div>
+
+          <!-- Etiqueta de oferta navideña y envío gratis -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="text-xs font-semibold text-xmas flex items-center gap-1.5">
+              <span>🎄</span>
+              <span>Precio especial de Navidad por tiempo limitado</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-waDark bg-green-50 border border-green-200 px-2.5 py-1 rounded-full">
+              🚚 Envío gratis a todo Chile
+            </span>
+          </div>
+
+          <!-- Contenedor dinámico de stock (alerta solo en productos con showLowStock: true) -->
+          <div id="detail-stock-container"></div>
+
+          <!-- Selector de pack: 1 vs 2 unidades -->
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-muted">Elige tu pack de Navidad</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                id="bundle-btn-1"
+                type="button"
+                onclick="selectBundle(1)"
+                class="text-left p-4 rounded-xl border-2 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-ink">1 Unidad</span>
+                  <span id="bundle-price-1" class="font-display font-bold text-ink"></span>
+                </div>
+                <p class="text-xs text-muted mt-1">Ideal para uso personal o regalo</p>
+              </button>
+
+              <button
+                id="bundle-btn-2"
+                type="button"
+                onclick="selectBundle(2)"
+                class="text-left p-4 rounded-xl border-2 transition-all relative focus:outline-none"
+              >
+                <span class="absolute -top-2.5 right-3 bg-xmas text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                  Ahorra más
+                </span>
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-ink">2 Unidades</span>
+                  <span id="bundle-price-2" class="font-display font-bold text-ink"></span>
+                </div>
+                <p class="text-xs text-muted mt-1">Pack ahorro con descuento extra</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botón principal de WhatsApp -->
+          <div class="space-y-2.5 pt-1">
+            <a
+              id="detail-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-waDark text-white font-display font-bold text-base py-4 px-6 rounded-xl shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.06 21.85h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.98-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.92 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Aprovechar oferta por WhatsApp</span>
+            </a>
+
+            <!-- Contenedor dinámico para pago en línea con Flow (solo productos con paymentUrl) -->
+            <div id="detail-flow-container" class="hidden space-y-2.5 pt-1"></div>
+
+            <p class="text-center text-xs text-muted">
+              Atención directa al <strong class="text-ink">+56 9 3192 5956</strong> · o escríbenos a <a href="mailto:kaliberchile@gmail.com" class="underline hover:text-ink">kaliberchile@gmail.com</a>
+            </p>
+          </div>
+
+          <!-- Especificaciones técnicas -->
+          <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-display font-bold text-lg text-ink">Especificaciones técnicas</h2>
+            <p id="detail-description" class="text-sm text-muted leading-relaxed"></p>
+            <ul id="detail-specs" class="space-y-2.5 text-sm text-ink pt-2 border-t border-line">
+              <!-- Renderizado por JS -->
+            </ul>
+          </div>
+
+          <!-- Garantía de 10 días -->
+          <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg text-ink">Garantía de 10 días</h2>
+              <span class="text-xs font-semibold text-ink bg-surface border border-line px-2.5 py-1 rounded-full">Incluida</span>
+            </div>
+            <div id="detail-warranties" class="divide-y divide-line">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apartado de Reseñas por producto -->
+      <section id="reviews-section" class="pt-8 border-t border-line space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold tracking-tight text-ink">
+              Reseñas de clientes
+            </h2>
+            <p class="text-sm text-muted">
+              Opiniones reales de compradores en Chile · <strong id="reviews-buyers-summary" class="text-ink"></strong>
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-3 bg-white border border-line rounded-xl px-4 py-2.5 self-start sm:self-auto">
+            <span id="reviews-avg" class="font-display text-2xl font-extrabold text-ink"></span>
+            <div class="leading-tight">
+              <div id="reviews-avg-stars" class="text-amber-500 text-sm tracking-tight"></div>
+              <p class="text-[11px] text-muted">
+                <span id="reviews-total-label"></span> reseñas · <span id="reviews-buyers-count" class="font-semibold text-ink"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="detail-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+      <!-- FAQ en vista de detalle -->
+      <section class="pt-8 border-t border-line">
+        <div class="w-full max-w-4xl">
+          <h2 class="font-display text-2xl font-bold tracking-tight text-ink mb-5">
+            Preguntas frecuentes
+          </h2>
+          <div id="faq-container-detail" class="bg-white border border-line rounded-2xl divide-y divide-line">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Footer limpio -->
+  <footer class="bg-white border-t border-line mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2 font-display font-extrabold text-ink">
+          <span class="inline-block w-2 h-2 rounded-full bg-xmas"></span>
+          Kaliber
+        </div>
+        <p class="text-xs text-muted mt-1">Garantía de 10 días por fallas, producto roto, incompleto o diferente.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+        <a href="https://www.instagram.com/kaliberchile/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Kaliber" class="hover:text-ink transition-colors inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="#" onclick="event.preventDefault();" aria-label="Facebook Kaliber" class="hover:text-ink transition-colors inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </a>
+        <a href="mailto:kaliberchile@gmail.com" class="hover:text-ink transition-colors">kaliberchile@gmail.com</a>
+        <a href="https://wa.me/56931925956" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">+56 9 3192 5956</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    id="float-wa-link"
+    href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20necesito%20ayuda%20con%20un%20pedido%20de%20Navidad."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-wa hover:bg-waDark text-white rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.06 21.85h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.98-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.92 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <script>
+    const STORE_CONFIG = {
+      name: 'Kaliber',
+      phone: '56931925956',
+      email: 'kaliberchile@gmail.com'
+    };
+
+    const WARRANTIES_10_DAYS = [
+      { title: 'Producto incompleto · 10 días', detail: 'Si tu pedido llega sin alguna pieza o accesorio descrito, lo gestionamos dentro de los 10 días desde la recepción.' },
+      { title: 'Mal funcionamiento · 10 días', detail: 'Si el producto presenta fallas de fábrica al encender o usarlo, te cubrimos cambio o solución en un plazo de 10 días.' },
+      { title: 'Producto roto · 10 días', detail: 'Si el paquete sufrió daños durante el transporte y el artículo llegó quebrado, repórtalo con foto dentro de 10 días.' },
+      { title: 'Producto diferente · 10 días', detail: 'Si recibiste un modelo distinto al solicitado, coordinamos el reemplazo correspondiente durante los primeros 10 días.' }
+    ];
+
+    const FAQS = [
+      {
+        q: '¿Hacen envíos a todo Chile?',
+        a: 'Sí, realizamos envíos a Santiago y todas las regiones del país mediante couriers locales con número de seguimiento.'
+      },
+      {
+        q: '¿Cuáles son los tiempos de entrega?',
+        a: 'El despacho se gestiona dentro de 24 a 48 horas hábiles. En la Región Metropolitana suele llegar entre 1 a 3 días hábiles y en regiones entre 2 a 5 días hábiles.'
+      },
+      {
+        q: '¿Cómo funciona la garantía de 10 días?',
+        a: 'Tienes 10 días corridos desde que recibes el producto para reportar producto incompleto, mal funcionamiento, daños de transporte (roto) o producto diferente enviando foto o video por WhatsApp o a kaliberchile@gmail.com.'
+      },
+      {
+        q: '¿Qué formas de pago aceptan?',
+        a: 'Coordinamos el pago directamente por WhatsApp al confirmar stock (transferencia bancaria y opciones disponibles según tu comuna de despacho). En productos habilitados también puedes pagar en línea con Flow (Mach, Webpay y Transferencia).'
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'kit-taladro-bateria',
+        category: 'Herramientas',
+        name: 'Kit Taladro Más Batería',
+        shortName: 'Kit Taladro + Batería',
+        image: '1743714610WhatsApp Image 2025-04-03 at 5.17.46 PM.jpeg',
+        paymentUrl: 'https://www.flow.cl/uri/1xnRS4d66',
+        showLowStock: true,
+        stock: 3,
+        stockBadge: '¡Últimas 3 unidades!',
+        stockPercent: 25,
+        rating: 4.9,
+        buyers: 59,
+        price1: 39990,
+        compare1: 54990,
+        price2: 72990,
+        compare2: 109980,
+        subtitle: 'Set inalámbrico con maletín y accesorios para hogar, carpintería y mantenimiento.',
+        description:
+          'Con este set de herramientas podrás realizar diferentes tareas tanto en el hogar como en el ámbito laboral. El taladro inalámbrico funciona también como destornillador o llave para desmontar, rotar y perforar.',
+        specs: [
+          '2 modos de funcionamiento: hacia adelante y atrás para apretar o aflojar.',
+          'Disparador de velocidad variable para mayor control y precisión.',
+          'Diseño de bloqueo de seguridad de la llave.',
+          'Sistema de disipación de calor para proteger el motor.',
+          'Mango de goma aislado y ergonómico.',
+          'Batería recargable de larga duración y bajo ruido.'
+        ],
+        reviews: [
+          { name: 'Marcelo Fuentes', city: 'Maipú, Santiago', rating: 5, date: 'Hace 4 días', comment: 'Lo usé para instalar cortinas y armar un mueble de cocina. Muy cómodo el mango de goma y la batería aguanta harto.' },
+          { name: 'Carolina Muñoz', city: 'Concepción', rating: 5, date: 'Hace 1 semana', comment: 'Llegó rápido y bien embalado. El maletín trae todo lo básico para no andar pidiendo herramientas prestadas.' },
+          { name: 'Cristián Rojas', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Buena fuerza para trabajos en la casa y el modo reversible responde súper bien. Excelente relación precio-calidad.' }
+        ]
+      },
+      {
+        id: 'lentes-inteligentes-fg713',
+        category: 'Tecnología',
+        name: 'Lentes Inteligentes Bluetooth Fg713 / F-06',
+        shortName: 'Lentes Bluetooth Fg713',
+        image: '116abb03-8948-42d1-b834-3699e12fd8b4.png',
+        showLowStock: false,
+        rating: 4.8,
+        buyers: 31,
+        price1: 24990,
+        compare1: 34990,
+        price2: 44990,
+        compare2: 69980,
+        subtitle: 'Gafas polarizadas con llamadas, música Bluetooth, control táctil y resistencia IPX4.',
+        description:
+          'Experimenta llamadas y música Bluetooth sin ataduras con las Gafas Inalámbricas Inteligentes F-06 (Fg713). Altavoces integrados, diseño ergonómico y protección solar UV400.',
+        specs: [
+          'Llamadas y música Bluetooth sin ataduras.',
+          'Altavoces integrados y ganchos ergonómicos.',
+          'Micrófono de condensador electret para llamadas claras.',
+          'Control táctil intuitivo para música y llamadas.',
+          'Carga completa en 3 horas para 120 min continuos.',
+          'Compatible con Android y smartphones.',
+          'Lentes polarizadas con filtro UV400.',
+          'Batería de iones de litio y resistencia al agua IPX4.'
+        ],
+        reviews: [
+          { name: 'Sebastián Araya', city: 'Providencia, Santiago', rating: 5, date: 'Hace 3 días', comment: 'Los uso caminando a la pega y para contestar llamadas sin sacar el teléfono. El sonido es claro y el polarizado se nota harto.' },
+          { name: 'Valentina Soto', city: 'La Serena', rating: 5, date: 'Hace 1 semana', comment: 'Se vincularon al tiro con mi Android. El control táctil en la patilla es súper práctico cuando vas al aire libre.' },
+          { name: 'Diego Herrera', city: 'Temuco', rating: 4, date: 'Hace 2 semanas', comment: 'Muy cómodos y livianos. La batería dura justo lo que indican para salir a caminar o andar en bici.' }
+        ]
+      },
+      {
+        id: 'drone-998-pro',
+        category: 'Drones',
+        name: 'Drone 998 Pro Recargable Cámara Dual 4K',
+        shortName: 'Drone 998 Pro 4K',
+        image: '1702265639H52f2dcd12c6245059dcd3399fe5b5e5aT.jpg_720x720q50.jpg',
+        showLowStock: true,
+        stock: 4,
+        stockBadge: '¡Últimas 4 unidades!',
+        stockPercent: 32,
+        rating: 4.8,
+        buyers: 45,
+        price1: 29990,
+        compare1: 42990,
+        price2: 53990,
+        compare2: 85980,
+        subtitle: 'Transmisión WiFi 2.4GHz, giroscopio de 6 ejes, luces LED y control remoto.',
+        description:
+          'Captura momentos especiales con el Drone 998 Pro, cámara dual pixel 4K (0.3MP) y transmisión WiFi en tiempo real compatible con iOS y Android.',
+        specs: [
+          'Transmisión WiFi 2.4GHz · Alcance máximo: 80-100m.',
+          'Autonomía de vuelo: 10-12 min · Cámara dual pixel 4K (0.3MP).',
+          'Compatible con iOS / Android · Grabación de video.',
+          'Barómetro · 4 canales · Giroscopio de 6 ejes.',
+          'Control remoto 2.4GHz (usa 3 pilas AA, no incluidas).',
+          'Batería 3.7V 500mAh li-ion (incluida) · Carga 150 min aprox.',
+          'Luces LED para vuelo nocturno · Material ABS.',
+          'Sin memoria externa · Edad recomendada: 14+.'
+        ],
+        reviews: [
+          { name: 'Felipe Contreras', city: 'San Bernardo, Santiago', rating: 5, date: 'Hace 2 días', comment: 'Ideal para partir en el mundo de los drones. Es estable con poco viento y las luces LED se ven geniales al atardecer.' },
+          { name: 'Camila Navarro', city: 'Viña del Mar', rating: 5, date: 'Hace 1 semana', comment: 'Se lo regalé a mi hermano y se conectó fácil al iPhone. Llegó bien protegido y con todo lo indicado.' },
+          { name: 'Matías Valenzuela', city: 'Concepción', rating: 4, date: 'Hace 2 semanas', comment: 'Entretenido y liviano para volar en el parque. Ojo con tener pilas AA a mano para el control.' }
+        ]
+      }
+    ];
+
+    let currentCategory = 'Todos';
+    let currentProduct = null;
+    let currentBundle = 1;
+
+    function formatCLP(value) {
+      return '$' + Number(value).toLocaleString('es-CL');
     }
 
-    document.getElementById("waFloat").href = buildWaLink(
-      `Hola, tengo una consulta sobre ${PRODUCT_CONFIG.productName}`
-    );
+    function getDiscountPercent(price, compare) {
+      return Math.round(((compare - price) / compare) * 100);
+    }
+
+    function renderStars(rating) {
+      const full = Math.round(rating);
+      return '★'.repeat(full) + '☆'.repeat(5 - full);
+    }
+
+    function buildWhatsAppUrl(message) {
+      return 'https://wa.me/' + STORE_CONFIG.phone + '?text=' + encodeURIComponent(message);
+    }
+
+    function renderFilters() {
+      const categories = ['Todos', ...new Set(PRODUCTS.map(p => p.category))];
+      document.getElementById('category-filters').innerHTML = categories.map(cat => {
+        const active = cat === currentCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-ink text-white shadow-sm'
+                : 'bg-transparent text-muted hover:text-ink hover:bg-surface'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderFilters();
+      renderLobby();
+    }
+
+    function renderLobby() {
+      const grid = document.getElementById('products-grid');
+      const items = currentCategory === 'Todos'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = items.map(p => {
+        const discountPct = getDiscountPercent(p.price1, p.compare1);
+        const lowStockBadgeHtml = p.showLowStock
+          ? `
+            <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              ${p.stockBadge}
+            </span>
+          `
+          : '';
+
+        const lowStockBarHtml = p.showLowStock
+          ? `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-amber-800">
+                <span>Stock bajo en bodega</span>
+                <span>${p.stock} disp.</span>
+              </div>
+              <div class="w-full h-1.5 bg-amber-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full" style="width: ${p.stockPercent}%"></div>
+              </div>
+            </div>
+          `
+          : `
+            <div class="text-[11px] font-semibold text-wa flex items-center gap-1.5 whitespace-nowrap">
+              <span>✓</span>
+              <span>Stock disponible · Envío inmediato</span>
+            </div>
+          `;
+
+        return `
+        <article
+          onclick="openProduct('${p.id}')"
+          class="group bg-white border border-line rounded-2xl overflow-hidden cursor-pointer transition-all hover:shadow-lg hover:border-slate-300 flex flex-col"
+        >
+          <div class="relative p-4 border-b border-line bg-white">
+            ${lowStockBadgeHtml}
+            <span class="absolute top-3 right-3 z-10 text-[11px] font-extrabold bg-xmas text-white px-2.5 py-0.5 rounded-full shadow-sm">
+              -${discountPct}%
+            </span>
+            <div class="product-img-box w-full h-56 sm:h-60 rounded-xl overflow-hidden">
+              <img
+                src="${encodeURI(p.image)}"
+                alt="${p.name}"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFFFF/0F172A?text=' + encodeURIComponent('${p.shortName}');"
+              />
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-4">
+            <div class="space-y-2 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted whitespace-nowrap">${p.category}</span>
+                <span class="text-[11px] font-semibold text-ink inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                  ${p.rating.toFixed(1)} <span class="text-amber-500">★</span>
+                  <span class="text-muted font-medium">(${p.buyers} compradores)</span>
+                </span>
+              </div>
+              <h2 class="font-display font-bold text-lg text-ink leading-snug group-hover:text-slate-700 transition-colors">
+                ${p.name}
+              </h2>
+              <div class="mt-auto pt-1">
+                ${lowStockBarHtml}
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-line flex items-center justify-between">
+              <div>
+                <span class="font-display font-extrabold text-xl text-ink">${formatCLP(p.price1)}</span>
+                <span class="text-xs text-muted line-through ml-1.5">${formatCLP(p.compare1)}</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-ink bg-surface border border-line px-3 py-1.5 rounded-lg group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors whitespace-nowrap shrink-0">
+                Ver oferta
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function openProduct(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+
+      currentProduct = product;
+      currentBundle = 1;
+
+      document.getElementById('detail-category-badge').textContent = product.category;
+      const img = document.getElementById('detail-img');
+      img.src = encodeURI(product.image);
+      img.alt = product.name;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = 'https://placehold.co/700x700/FFFFFF/0F172A?text=' + encodeURIComponent(product.shortName);
+      };
+
+      document.getElementById('detail-stars').textContent = renderStars(product.rating) + ' ' + product.rating.toFixed(1);
+      document.getElementById('detail-review-count').textContent = product.reviews.length;
+      document.getElementById('detail-buyers-pill').textContent = `${product.buyers} personas compraron este producto`;
+      document.getElementById('detail-title').textContent = product.name;
+      document.getElementById('detail-subtitle').textContent = product.subtitle;
+      document.getElementById('detail-description').textContent = product.description;
+
+      // Render condicional de alerta de stock bajo vs disponibilidad normal
+      const stockContainer = document.getElementById('detail-stock-container');
+      if (product.showLowStock) {
+        stockContainer.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-amber-900">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                <span>Solo quedan ${product.stock} unidades disponibles en bodega Santiago</span>
+              </span>
+              <span class="text-amber-700 text-xs font-medium">Alta demanda</span>
+            </div>
+            <div class="w-full h-2 bg-amber-200/70 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: ${product.stockPercent}%"></div>
+            </div>
+          </div>
+        `;
+      } else {
+        stockContainer.innerHTML = `
+          <div class="bg-green-50 border border-green-200 rounded-xl px-4 py-3 flex items-center gap-2 text-xs sm:text-sm font-semibold text-waDark">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-wa text-white text-xs">✓</span>
+            <span>Stock disponible para despacho inmediato a todo Chile</span>
+          </div>
+        `;
+      }
+
+      // Render condicional del botón de pago con Flow y caja de medios de pago
+      const flowContainer = document.getElementById('detail-flow-container');
+      if (product.paymentUrl) {
+        flowContainer.classList.remove('hidden');
+        flowContainer.innerHTML = `
+          <a
+            href="${product.paymentUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2.5 bg-ink hover:bg-slate-800 text-white font-display font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            <span>Pagar en línea con Flow (Mach, Webpay y Transferencia)</span>
+          </a>
+          <div class="bg-surface border border-line rounded-xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-muted">Medios de pago aceptados:</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Mach</span>
+                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Webpay</span>
+                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Transferencia</span>
+              </div>
+            </div>
+            <!-- Para agregar tu imagen de medios de pago, reemplaza el src y quita la clase 'hidden' -->
+            <img id="payment-methods-img" src="" alt="Medios de pago aceptados: Mach, Webpay y Transferencia" class="hidden w-full max-h-14 object-contain mx-auto" />
+            <div class="border border-dashed border-slate-300 bg-white/70 rounded-lg py-2 px-3 text-center text-[11px] text-muted">
+              Espacio reservado para imagen de medios de pago (ej. <code class="font-mono text-ink">metodos-pago.png</code>)
+            </div>
+          </div>
+        `;
+      } else {
+        flowContainer.classList.add('hidden');
+        flowContainer.innerHTML = '';
+      }
+
+      document.getElementById('bundle-price-1').textContent = formatCLP(product.price1);
+      document.getElementById('bundle-price-2').textContent = formatCLP(product.price2);
+
+      document.getElementById('detail-specs').innerHTML = product.specs.map(s => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-wa shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('detail-warranties').innerHTML = WARRANTIES_10_DAYS.map(w => `
+        <div class="accordion-item py-3 cursor-pointer" onclick="toggleAccordion(this)">
+          <button type="button" class="w-full flex items-center justify-between text-left gap-3 focus:outline-none">
+            <span class="text-sm font-semibold text-ink">${w.title}</span>
+            <svg class="accordion-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <p class="text-xs sm:text-sm text-muted pt-2 leading-relaxed">${w.detail}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Reseñas por producto + cantidad de compradores
+      document.getElementById('reviews-avg').textContent = product.rating.toFixed(1);
+      document.getElementById('reviews-avg-stars').textContent = renderStars(product.rating);
+      document.getElementById('reviews-total-label').textContent = product.reviews.length;
+      document.getElementById('reviews-buyers-count').textContent = `${product.buyers} compradores`;
+      document.getElementById('reviews-buyers-summary').textContent = `${product.buyers} personas compraron este producto`;
+
+      document.getElementById('detail-reviews-grid').innerHTML = product.reviews.map(r => `
+        <article class="bg-white border border-line rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-amber-500 text-sm tracking-tight">${renderStars(r.rating)}</span>
+              <span class="text-[11px] text-muted">${r.date}</span>
+            </div>
+            <p class="text-sm text-ink leading-relaxed">"${r.comment}"</p>
+          </div>
+          <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-semibold text-ink leading-tight">${r.name}</p>
+              <p class="text-xs text-muted">${r.city}</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-waDark bg-green-50 border border-green-200 px-2 py-0.5 rounded-full shrink-0">
+              ✓ Verificado
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      selectBundle(1);
+
+      document.getElementById('lobby-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function selectBundle(qty) {
-      document.querySelectorAll(".bundle-option").forEach(el => {
-        el.classList.toggle("active", Number(el.dataset.qty) === qty);
-      });
-      document.getElementById(`b${qty}`).checked = true;
+      if (!currentProduct) return;
+      currentBundle = qty;
 
-      const selected = PRODUCT_CONFIG.bundles[qty];
-      const payBtn = document.getElementById("payBtn");
-      const waBtn = document.getElementById("waBtn");
+      const isOne = qty === 1;
+      const price = isOne ? currentProduct.price1 : currentProduct.price2;
+      const compare = isOne ? currentProduct.compare1 : currentProduct.compare2;
+      const saving = compare - price;
+      const discountPct = getDiscountPercent(price, compare);
 
-      payBtn.textContent = `Pagar con tarjeta / Webpay — ${selected.priceText}`;
-      payBtn.href = selected.paymentLink;
+      document.getElementById('detail-price').textContent = formatCLP(price);
+      document.getElementById('detail-compare').textContent = formatCLP(compare);
+      document.getElementById('detail-saving').textContent = `Ahorras ${formatCLP(saving)} (${discountPct}% OFF)`;
+      document.getElementById('detail-discount-badge').textContent = `-${discountPct}% Navidad`;
 
-      const label = qty === 1 ? "1 unidad" : "2 unidades (Pack Ahorro)";
-      waBtn.href = buildWaLink(
-        `Hola, quiero pedir ${label} de ${PRODUCT_CONFIG.productName} por ${selected.priceText}. ¿Tienen disponible para envío?`
-      );
+      const btn1 = document.getElementById('bundle-btn-1');
+      const btn2 = document.getElementById('bundle-btn-2');
+      btn1.className = `text-left p-4 rounded-xl border-2 transition-all focus:outline-none ${
+        isOne ? 'border-ink bg-white shadow-sm' : 'border-line bg-surface hover:border-slate-300'
+      }`;
+      btn2.className = `text-left p-4 rounded-xl border-2 transition-all relative focus:outline-none ${
+        !isOne ? 'border-ink bg-white shadow-sm' : 'border-line bg-surface hover:border-slate-300'
+      }`;
+
+      const msg = `Hola Kaliber! Quiero aprovechar la oferta de Navidad: ${currentProduct.name} (${qty} ${qty === 1 ? 'unidad' : 'unidades'}) por ${formatCLP(price)}. ¿Tienen stock disponible para envío?`;
+      const waUrl = buildWhatsAppUrl(msg);
+
+      document.getElementById('detail-wa-btn').href = waUrl;
+      document.getElementById('float-wa-link').href = waUrl;
     }
 
-    // Por defecto selecciona la oferta de 2 unidades (más vendida)
-    selectBundle(2);
+    function showLobby() {
+      currentProduct = null;
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('lobby-view').classList.remove('hidden');
+      document.getElementById('float-wa-link').href = buildWhatsAppUrl('Hola Kaliber, necesito ayuda con un pedido de Navidad.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToFaq(event) {
+      if (!document.getElementById('lobby-view').classList.contains('hidden')) return;
+      event.preventDefault();
+      showLobby();
+      setTimeout(() => {
+        document.getElementById('faq').scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function toggleAccordion(item) {
+      item.classList.toggle('open');
+    }
+
+    function renderFaq(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = FAQS.map(f => `
+        <div class="accordion-item px-5 py-4 cursor-pointer" onclick="toggleAccordion(this)">
+          <button type="button" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+            <span class="font-display font-semibold text-sm sm:text-base text-ink">${f.q}</span>
+            <svg class="accordion-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <p class="text-sm text-muted pt-2.5 leading-relaxed">${f.a}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      renderLobby();
+      renderFaq('faq-container-lobby');
+      renderFaq('faq-container-detail');
+    });
   </script>
 </body>
 </html>
