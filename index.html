@@ -355,8 +355,8 @@
               <span>Aprovechar oferta por WhatsApp</span>
             </a>
 
-            <!-- Contenedor dinámico para pago en línea con Flow (solo productos con paymentUrl) -->
-            <div id="detail-flow-container" class="hidden space-y-2.5 pt-1"></div>
+            <!-- Contenedor dinámico de métodos de pago (Mercado Pago / Transferencia) -->
+            <div id="detail-payment-container" class="space-y-2.5 pt-1"></div>
 
             <p class="text-center text-xs text-muted">
               Atención directa al <strong class="text-ink">+56 9 3192 5956</strong> · o escríbenos a <a href="mailto:kaliberchile@gmail.com" class="underline hover:text-ink">kaliberchile@gmail.com</a>
@@ -498,7 +498,7 @@
       },
       {
         q: '¿Qué formas de pago aceptan?',
-        a: 'Coordinamos el pago directamente por WhatsApp al confirmar stock (transferencia bancaria y opciones disponibles según tu comuna de despacho). En productos habilitados también puedes pagar en línea con Flow (Mach, Webpay y Transferencia).'
+        a: 'Aceptamos transferencia bancaria y Mercado Pago. Al elegir tu producto puedes coordinar el pago y confirmar tu comprobante directamente por WhatsApp.'
       }
     ];
 
@@ -509,7 +509,6 @@
         name: 'Kit Taladro Más Batería',
         shortName: 'Kit Taladro + Batería',
         image: 'images/kit-taladro-bateria.jpg',
-        paymentUrl: 'https://www.flow.cl/uri/1xnRS4d66',
         showLowStock: true,
         stock: 3,
         stockBadge: '¡Últimas 3 unidades!',
@@ -818,41 +817,20 @@
         `;
       }
 
-      // Render condicional del botón de pago con Flow y caja de medios de pago
-      const flowContainer = document.getElementById('detail-flow-container');
-      if (product.paymentUrl) {
-        flowContainer.classList.remove('hidden');
-        flowContainer.innerHTML = `
-          <a
-            href="${product.paymentUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2.5 bg-ink hover:bg-slate-800 text-white font-display font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
-          >
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-            </svg>
-            <span>Pagar en línea con Flow (Mach, Webpay y Transferencia)</span>
-          </a>
-          <div class="bg-surface border border-line rounded-xl p-3.5 space-y-2.5">
+      // Caja limpia de medios de pago: Mercado Pago y Transferencia bancaria (sin Webpay ni Flow)
+      const paymentContainer = document.getElementById('detail-payment-container');
+      if (paymentContainer) {
+        paymentContainer.innerHTML = `
+          <div class="bg-surface border border-line rounded-xl p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-semibold text-muted">Medios de pago aceptados:</span>
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Mach</span>
-                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Webpay</span>
+                <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Mercado Pago</span>
                 <span class="text-[11px] font-bold text-ink bg-white border border-line px-2.5 py-0.5 rounded-full">Transferencia</span>
               </div>
             </div>
-            <!-- Para agregar tu imagen de medios de pago, reemplaza el src y quita la clase 'hidden' -->
-            <img id="payment-methods-img" src="" alt="Medios de pago aceptados: Mach, Webpay y Transferencia" class="hidden w-full max-h-14 object-contain mx-auto" />
-            <div class="border border-dashed border-slate-300 bg-white/70 rounded-lg py-2 px-3 text-center text-[11px] text-muted">
-              Espacio reservado para imagen de medios de pago (ej. <code class="font-mono text-ink">metodos-pago.png</code>)
-            </div>
           </div>
         `;
-      } else {
-        flowContainer.classList.add('hidden');
-        flowContainer.innerHTML = '';
       }
 
       document.getElementById('bundle-price-1').textContent = formatCLP(product.price1);
