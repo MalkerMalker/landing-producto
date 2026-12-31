@@ -70,7 +70,11 @@ const PRODUCTS = [
     category: 'Herramientas',
     name: 'Kit Taladro Inalámbrico + Batería y Maletín',
     shortName: 'Kit Taladro + Batería',
-    images: ['images/kit-taladro-bateria.jpg'],
+    images: [
+      'images/kit-taladro-bateria.jpg',
+      'images/kit-taladro-bateria-2.jpg',
+      'images/kit-taladro-bateria-3.jpg'
+    ],
     outOfStock: false,
     showLowStock: true,
     stock: 3,
@@ -105,7 +109,11 @@ const PRODUCTS = [
     category: 'Herramientas',
     name: 'Rotomartillo RK26 Professional',
     shortName: 'Rotomartillo RK26',
-    images: ['images/rotomartillo-rk26-professional-1.jpg'],
+    images: [
+      'images/rotomartillo-rk26-professional-1.jpg',
+      'images/rotomartillo-rk26-professional-2.jpg',
+      'images/rotomartillo-rk26-professional-3.jpg'
+    ],
     outOfStock: false,
     showLowStock: true,
     stock: 2,
@@ -181,7 +189,11 @@ const PRODUCTS = [
     category: 'Tecnología',
     name: 'Drone 998 Pro Plegable con Cámara Dual WiFi',
     shortName: 'Drone 998 Pro',
-    images: ['images/drone-998-pro.jpg'],
+    images: [
+      'images/drone-998-pro.jpg',
+      'images/drone-998-pro-2.jpg',
+      'images/drone-998-pro-3.jpg'
+    ],
     outOfStock: false,
     showLowStock: true,
     stock: 4,
@@ -216,7 +228,11 @@ const PRODUCTS = [
     category: 'Tecnología',
     name: 'Timbre Inteligente con WiFi y Cámara',
     shortName: 'Timbre Inteligente WiFi',
-    images: ['images/timbre-inteligente-wifi-1.png'],
+    images: [
+      'images/timbre-inteligente-wifi-3.jpg',
+      'images/timbre-inteligente-wifi-2.jpg',
+      'images/timbre-inteligente-wifi-1.png'
+    ],
     outOfStock: false,
     showLowStock: false,
     rating: 4.8,
@@ -319,7 +335,11 @@ const PRODUCTS = [
     category: 'Tecnología',
     name: 'Audífonos Gamer Bluetooth Inalámbricos',
     shortName: 'Audífonos Gamer Bluetooth',
-    images: ['images/audifonos-gamer-bluetooth-1.png'],
+    images: [
+      'images/audifonos-gamer-bluetooth-3.jpg',
+      'images/audifonos-gamer-bluetooth-2.jpg',
+      'images/audifonos-gamer-bluetooth-1.png'
+    ],
     outOfStock: false,
     showLowStock: false,
     rating: 4.7,
@@ -468,7 +488,11 @@ const PRODUCTS = [
     category: 'Outdoor',
     name: 'Sofá Inflable Largo de Camping y Playa',
     shortName: 'Sofá Inflable Camping',
-    images: ['images/sofa-inflable-camping-1.png'],
+    images: [
+      'images/sofa-inflable-camping-2.jpg',
+      'images/sofa-inflable-camping-3.jpg',
+      'images/sofa-inflable-camping-1.png'
+    ],
     outOfStock: false,
     showLowStock: false,
     rating: 4.8,
