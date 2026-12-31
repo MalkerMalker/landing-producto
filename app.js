@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kaliber Chile — Catálogo, URLs compartibles, transferencia Mercado Pago
+   Kaliber Chile — Catálogo completo, búsqueda, filtros, galería y pagos
    ========================================================================== */
 
 const STORE_CONFIG = {
@@ -62,8 +62,8 @@ const FAQS = [
   }
 ];
 
-// Para sumar más fotos por producto, agrega las rutas dentro del array `images`
 const PRODUCTS = [
+  /* ==================== HERRAMIENTAS ==================== */
   {
     id: 'kit-taladro-bateria',
     sku: 'KLB-TL01',
@@ -100,9 +100,85 @@ const PRODUCTS = [
     ]
   },
   {
+    id: 'rotomartillo-rk26-professional',
+    sku: 'KLB-RM26',
+    category: 'Herramientas',
+    name: 'Rotomartillo RK26 Professional',
+    shortName: 'Rotomartillo RK26',
+    images: ['images/rotomartillo-rk26-professional-1.jpg'],
+    outOfStock: false,
+    showLowStock: true,
+    stock: 2,
+    stockBadge: 'Últimas 2 unidades',
+    stockPercent: 20,
+    rating: 4.9,
+    buyers: 18,
+    price1: 199990,
+    compare1: 269990,
+    price2: 369990,
+    compare2: 539980,
+    subtitle: 'Herramienta eléctrica de percusión para perforación y cincelado en hormigón, concreto y ladrillo.',
+    description:
+      'Rotomartillo eléctrico diseñado para trabajos exigentes de perforación y demolición ligera. Su sistema de percusión y empuñadura auxiliar entregan estabilidad y potencia en construcción, instalaciones y mantención.',
+    specs: [
+      'Herramienta eléctrica diseñada para trabajos de perforación y demolición.',
+      'Sistema de percusión para perforar materiales de alta resistencia.',
+      'Ideal para trabajos en concreto, hormigón, ladrillo y mampostería.',
+      'Permite realizar trabajos de perforación y cincelado, según configuración.',
+      'Empuñadura auxiliar frontal para mayor estabilidad y control.',
+      'Diseño ergonómico y robusto para aplicaciones profesionales y de construcción.'
+    ],
+    reviews: [
+      { name: 'Rodrigo Paredes', city: 'Puente Alto, RM', rating: 5, date: 'Hace 5 días', comment: 'Lo ocupamos en instalación de soportes en muro de hormigón y respondió firme, buen agarre auxiliar.' },
+      { name: 'Hernán Figueroa', city: 'Rancagua', rating: 5, date: 'Hace 1 semana', comment: 'Sólido y muy cómodo para trabajar jornadas largas. Llegó bien protegido por Blue Express.' },
+      { name: 'Patricio Leiva', city: 'Temuco', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente fuerza de impacto para ladrillo y concreto. Cumple totalmente con lo que necesitaba.' }
+    ]
+  },
+  {
+    id: 'balanza-industrial-300kg',
+    sku: 'KLB-BL30',
+    category: 'Herramientas',
+    name: 'Balanza Comercial Industrial Digital 300 kg',
+    shortName: 'Balanza Industrial 300 kg',
+    images: [
+      'images/balanza-industrial-300kg-3.jpg',
+      'images/balanza-industrial-300kg-2.jpg',
+      'images/balanza-industrial-300kg-1.png'
+    ],
+    outOfStock: false,
+    showLowStock: true,
+    stock: 4,
+    stockBadge: 'Últimas 4 unidades',
+    stockPercent: 30,
+    rating: 4.9,
+    buyers: 27,
+    price1: 79900,
+    compare1: 109900,
+    price2: 149900,
+    compare2: 219800,
+    subtitle: 'Sistema de pesaje electrónico digital de plataforma hasta 300 kg con indicador luminoso para comercio y bodega.',
+    description:
+      'Balanza electrónica de plataforma diseñada para negocios, ferias, bodegas y despachos comerciales. Permite pesar cajas, sacos y mercancías de distintos tamaños con lectura clara en su visor digital.',
+    specs: [
+      'Sistema de pesaje electrónico digital de alta precisión.',
+      'Capacidad máxima de pesaje de hasta 300 kg.',
+      'Plataforma metálica resistente para cajas, sacos y mercancías.',
+      'Indicador digital con teclado numérico para visualizar el peso con claridad.',
+      'Estructura robusta diseñada para uso comercial e industrial.',
+      'Apta para pesaje de cargas y productos de distintos tamaños.'
+    ],
+    reviews: [
+      { name: 'Jorge Salgado', city: 'Quilicura, RM', rating: 5, date: 'Hace 3 días', comment: 'La usamos en nuestra bodega para pesar encomiendas y cajas antes de despachar. Muy precisa y firme.' },
+      { name: 'Paola Riquelme', city: 'Talca', rating: 5, date: 'Hace 1 semana', comment: 'Excelente para mi verdulería, la pantalla se lee clarito y aguanta sacos pesados sin moverse.' },
+      { name: 'Luis Espinoza', city: 'Antofagasta', rating: 5, date: 'Hace 2 semanas', comment: 'Buena plataforma metálica y súper práctica para guardar cuando se pliega el mástil.' }
+    ]
+  },
+
+  /* ==================== TECNOLOGÍA ==================== */
+  {
     id: 'drone-998-pro',
     sku: 'KLB-DR98',
-    category: 'Drones',
+    category: 'Tecnología',
     name: 'Drone 998 Pro Plegable con Cámara Dual WiFi',
     shortName: 'Drone 998 Pro',
     images: ['images/drone-998-pro.jpg'],
@@ -135,6 +211,291 @@ const PRODUCTS = [
     ]
   },
   {
+    id: 'timbre-inteligente-wifi',
+    sku: 'KLB-TW01',
+    category: 'Tecnología',
+    name: 'Timbre Inteligente con WiFi y Cámara',
+    shortName: 'Timbre Inteligente WiFi',
+    images: ['images/timbre-inteligente-wifi-1.png'],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.8,
+    buyers: 34,
+    price1: 17990,
+    compare1: 24990,
+    price2: 32990,
+    compare2: 49980,
+    subtitle: 'Supervisión remota desde el celular con cámara integrada, audio bidireccional y alertas en tiempo real.',
+    description:
+      'Controla quién toca la puerta desde cualquier lugar directamente en tu teléfono. Diseñado para casas, departamentos y oficinas que buscan mayor seguridad y comodidad con instalación rápida.',
+    specs: [
+      'Conectividad WiFi para supervisión y comunicación remota.',
+      'Permite visualizar quién está en la puerta desde el teléfono móvil mediante app compatible.',
+      'Cámara integrada para monitoreo de visitantes.',
+      'Micrófono y altavoz integrados para comunicación bidireccional.',
+      'Notificaciones de movimiento y llamadas directo al dispositivo móvil.',
+      'Diseño compacto y moderno para puertas de viviendas, oficinas y departamentos.'
+    ],
+    reviews: [
+      { name: 'Andrea Morales', city: 'Ñuñoa, RM', rating: 5, date: 'Hace 3 días', comment: 'Súper útil cuando llegan encomiendas y no estoy en el depto. Se instaló en 5 minutos.' },
+      { name: 'Claudio Vega', city: 'Valparaíso', rating: 5, date: 'Hace 1 semana', comment: 'Avisa al tiro al celular cuando tocan el timbre y se escucha claro al hablar con quien está afuera.' },
+      { name: 'Francisca Díaz', city: 'La Serena', rating: 4, date: 'Hace 2 semanas', comment: 'Compacto, fácil de vincular al WiFi y da mucha tranquilidad en la entrada de la casa.' }
+    ]
+  },
+  {
+    id: 'mouse-vertical-inalambrico',
+    sku: 'KLB-MV01',
+    category: 'Tecnología',
+    name: 'Mouse Vertical Inalámbrico Ergonómico',
+    shortName: 'Mouse Vertical Inalámbrico',
+    images: [
+      'images/mouse-vertical-inalambrico-3.jpg',
+      'images/mouse-vertical-inalambrico-2.jpg',
+      'images/mouse-vertical-inalambrico-1.jpg'
+    ],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.9,
+    buyers: 42,
+    price1: 16990,
+    compare1: 22990,
+    price2: 30990,
+    compare2: 45980,
+    subtitle: 'Diseño vertical ergonómico que mantiene una postura natural de la muñeca en oficina, estudio y teletrabajo.',
+    description:
+      'Reduce la fatiga y la tensión en la muñeca durante jornadas largas frente al computador. Su formato vertical inalámbrico ofrece un agarre natural y desplazamiento preciso con sensor óptico.',
+    specs: [
+      'Diseño vertical ergonómico que favorece una posición más natural de la mano y la muñeca.',
+      'Conectividad inalámbrica para mayor libertad de movimiento sin cables.',
+      'Sensor óptico de respuesta precisa para trabajo diario.',
+      'Ayuda a reducir la tensión asociada al uso prolongado de mouse tradicionales.',
+      'Formato compacto y cómodo para jornadas extensas de oficina, teletrabajo y estudio.',
+      'Compatible con computadores de escritorio y notebooks.'
+    ],
+    reviews: [
+      { name: 'Ignacio Vera', city: 'Las Condes, RM', rating: 5, date: 'Hace 2 días', comment: 'Trabajo 9 horas al día en PC y se nota altiro el alivio en la muñeca. Al segundo día ya te acostumbras.' },
+      { name: 'Daniela Ortiz', city: 'Concepción', rating: 5, date: 'Hace 6 días', comment: 'Muy suave al tacto, liviano y responde súper preciso en mi notebook.' },
+      { name: 'Tomás Reyes', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente relación precio-calidad para teletrabajo, los botones laterales son muy prácticos.' }
+    ]
+  },
+  {
+    id: 'audifono-mono-manos-libres',
+    sku: 'KLB-AM01',
+    category: 'Tecnología',
+    name: 'Audífono Inalámbrico Mono Manos Libres Bluetooth',
+    shortName: 'Audífono Mono Bluetooth',
+    images: [
+      'images/audifono-mono-manos-libres-3.jpg',
+      'images/audifono-mono-manos-libres-2.jpg',
+      'images/audifono-mono-manos-libres-1.jpg'
+    ],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.8,
+    buyers: 38,
+    price1: 15990,
+    compare1: 21990,
+    price2: 28990,
+    compare2: 43980,
+    subtitle: 'Auricular inalámbrico de un solo oído ideal para llamadas manos libres al conducir o trabajar.',
+    description:
+      'Pensado para mantener llamadas claras sin soltar el volante ni interrumpir tu trabajo. Liviano, discreto y compatible con cualquier teléfono o dispositivo con Bluetooth.',
+    specs: [
+      'Tipo: audífono inalámbrico mono de un solo auricular.',
+      'Conectividad Bluetooth para comunicación sin cables.',
+      'Uso diseñado para llamadas manos libres con total comodidad.',
+      'Colocación ergonómica en una sola oreja para mantener atención al entorno.',
+      'Compatible con smartphones y dispositivos con tecnología Bluetooth.'
+    ],
+    reviews: [
+      { name: 'Sergio Bustos', city: 'La Florida, RM', rating: 5, date: 'Hace 4 días', comment: 'Lo uso manejando todo el día en reparto y es súper cómodo, no se cae y se vincula rápido.' },
+      { name: 'Mauricio Peña', city: 'Puerto Montt', rating: 5, date: 'Hace 1 semana', comment: 'Liviano y práctico para contestar llamadas de la oficina sin andar con ambos oídos tapados.' },
+      { name: 'Lorena Campos', city: 'Santiago Centro', rating: 4, date: 'Hace 2 semanas', comment: 'Cumple perfecto para llamadas diarias, muy fácil de emparejar.' }
+    ]
+  },
+  {
+    id: 'audifonos-gamer-bluetooth',
+    sku: 'KLB-AG01',
+    category: 'Tecnología',
+    name: 'Audífonos Gamer Bluetooth Inalámbricos',
+    shortName: 'Audífonos Gamer Bluetooth',
+    images: ['images/audifonos-gamer-bluetooth-1.png'],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.7,
+    buyers: 29,
+    price1: 11000,
+    compare1: 14990,
+    price2: 19990,
+    compare2: 29980,
+    subtitle: 'Auriculares inalámbricos Bluetooth ligeros orientados a videojuegos, sesiones prolongadas y uso diario.',
+    description:
+      'Auriculares inalámbricos de diseño liviano con conectividad Bluetooth para jugar, ver contenido o comunicarte sin enredos de cables.',
+    specs: [
+      'Conectividad inalámbrica Bluetooth de emparejamiento rápido.',
+      'Compatibilidad con adaptador para conexión inalámbrica (según versión).',
+      'Diseño liviano orientado a videojuegos y sesiones prolongadas.',
+      'Formato de sujeción trasera cómodo y estable.',
+      'Ideal para celular, tablet, notebook y dispositivos Bluetooth.'
+    ],
+    reviews: [
+      { name: 'Bastián Castro', city: 'Maipú, RM', rating: 5, date: 'Hace 3 días', comment: 'Por el precio están súper buenos, muy livianos y no molestan después de varias horas.' },
+      { name: 'Nicolás Godoy', city: 'Antofagasta', rating: 5, date: 'Hace 1 semana', comment: 'Se conectaron rápido al teléfono y al PC. Llegaron bien embalados.' },
+      { name: 'Javiera Pinto', city: 'Rancagua', rating: 4, date: 'Hace 2 semanas', comment: 'Cómodos y prácticos para jugar en el celular y caminar sin cables.' }
+    ]
+  },
+
+  /* ==================== HOGAR ==================== */
+  {
+    id: 'cafetera-automatica-15l',
+    sku: 'KLB-CF15',
+    category: 'Hogar',
+    name: 'Cafetera Multifuncional Automática 1,5 L',
+    shortName: 'Cafetera Automática 1,5 L',
+    images: [
+      'images/cafetera-automatica-15l-3.jpg',
+      'images/cafetera-automatica-15l-2.jpg',
+      'images/cafetera-automatica-15l-1.png'
+    ],
+    outOfStock: false,
+    showLowStock: true,
+    stock: 5,
+    stockBadge: 'Últimas 5 unidades',
+    stockPercent: 35,
+    rating: 4.9,
+    buyers: 51,
+    price1: 23990,
+    compare1: 32990,
+    price2: 43990,
+    compare2: 65980,
+    subtitle: 'Cafetera eléctrica automática de sobremesa con jarra de vidrio de 1,5 litros para hogar u oficina.',
+    description:
+      'Prepara café recién pasado para toda la familia o tu equipo de oficina en minutos. Su jarra de vidrio de 1,5 litros con visor lateral de nivel y operación automática simplifican tus mañanas.',
+    specs: [
+      'Tipo: cafetera multifuncional automática de sobremesa.',
+      'Capacidad amplia de 1,5 litros (jarra de vidrio con asa ergonómica).',
+      'Funcionamiento automático simple con interruptor lateral iluminado.',
+      'Indicador visible de nivel de agua para dosificar fácilmente.',
+      'Alimentación eléctrica pensada para uso doméstico y oficina.',
+      'Diseño compacto en color negro fácil de limpiar.'
+    ],
+    reviews: [
+      { name: 'Verónica Bravo', city: 'Providencia, RM', rating: 5, date: 'Hace 2 días', comment: 'Calienta rápido y rinde perfecto para las mañanas en la casa. La jarra de 1,5L es súper práctica.' },
+      { name: 'Esteban Tapia', city: 'Valdivia', rating: 5, date: 'Hace 1 semana', comment: 'La compramos para la oficina y funciona impecable todos los días. Muy buen precio.' },
+      { name: 'Claudia Herrera', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Simple de usar, elegante en la cocina y llegó rapidísimo.' }
+    ]
+  },
+  {
+    id: 'guirnalda-solar-estrellas-5m',
+    sku: 'KLB-GS05',
+    category: 'Hogar',
+    name: 'Guirnalda Solar LED Estrellas 5 Metros',
+    shortName: 'Guirnalda Solar 5 m',
+    images: [
+      'images/guirnalda-solar-estrellas-5m-2.jpg',
+      'images/guirnalda-solar-estrellas-5m-3.jpg',
+      'images/guirnalda-solar-estrellas-5m-1.jpg'
+    ],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.8,
+    buyers: 47,
+    price1: 15990,
+    compare1: 21990,
+    price2: 28990,
+    compare2: 43980,
+    subtitle: 'Guirnalda decorativa LED de 5 metros con panel solar recargable y encendido automático al anochecer.',
+    description:
+      'Ilumina terrazas, balcones, patios o jardines sin enchufes ni cables eléctricos. Se recarga durante el día con luz solar y se enciende automáticamente al caer la tarde gracias a su sensor de luz.',
+    specs: [
+      'Guirnalda decorativa LED con estrellas translúcidas facetadas.',
+      'Longitud aproximada de 5 metros.',
+      'Alimentación 100% solar con panel para recarga de batería interna.',
+      'Encendido y apagado automático mediante sensor de luz.',
+      'No requiere conexión directa a la red eléctrica.',
+      'Ideal para terrazas, jardines, balcones, ventanas y eventos al aire libre.'
+    ],
+    reviews: [
+      { name: 'Constanza Lagos', city: 'Peñalolén, RM', rating: 5, date: 'Hace 3 días', comment: 'Quedó preciosa en la baranda del balcón, se prende sola apenas oscurece y da una luz súper cálida.' },
+      { name: 'Pablo Mendoza', city: 'La Serena', rating: 5, date: 'Hace 1 semana', comment: 'Excelente no tener que tirar alargadores al patio. Compré dos para cubrir toda la terraza.' },
+      { name: 'Natalia Silva', city: 'Concepción', rating: 5, date: 'Hace 2 semanas', comment: 'Muy lindas las estrellas y el panel solar carga súper bien incluso en días nublados.' }
+    ]
+  },
+
+  /* ==================== OUTDOOR ==================== */
+  {
+    id: 'bote-inflable-2-personas',
+    sku: 'KLB-BT02',
+    category: 'Outdoor',
+    name: 'Bote Inflable Recreativo para 2 Personas (193 cm)',
+    shortName: 'Bote Inflable 2 Personas',
+    images: [
+      'images/bote-inflable-2-personas-2.jpg',
+      'images/bote-inflable-2-personas-3.jpg',
+      'images/bote-inflable-2-personas-1.png'
+    ],
+    outOfStock: false,
+    showLowStock: true,
+    stock: 3,
+    stockBadge: 'Últimas 3 unidades',
+    stockPercent: 25,
+    rating: 4.9,
+    buyers: 24,
+    price1: 49900,
+    compare1: 68900,
+    price2: 92900,
+    compare2: 137800,
+    subtitle: 'Bote inflable en PVC de alta resistencia para 2 adultos (hasta 168 kg) con cámaras de aire independientes.',
+    description:
+      'Disfruta lagos, ríos tranquilos y vacaciones de verano con un bote recreativo estable, liviano y plegable. Fabricado en PVC de alta resistencia con piso inflable tubular y cámaras independientes.',
+    specs: [
+      'Capacidad para 2 personas · Carga máxima soportada: 168 kg.',
+      'Dimensiones: 193 cm de largo × 118 cm de ancho × 37 cm de alto.',
+      'Material: PVC de alta resistencia · Peso aproximado: 4,5 kg.',
+      'Piso inflable tubular para mayor comodidad y estabilidad.',
+      'Cámaras de aire independientes para mayor seguridad en el agua.',
+      'Plegable y portátil para transportar fácilmente en el maletero.'
+    ],
+    reviews: [
+      { name: 'Sebastián Molina', city: 'Villarrica', rating: 5, date: 'Hace 4 días', comment: 'Lo estrenamos en el lago el fin de semana, súper estable para dos adultos y cabe doblado sin problema en el auto.' },
+      { name: 'Giselle Alarcón', city: 'Santiago', rating: 5, date: 'Hace 1 semana', comment: 'Material grueso y firme, se infla rápido y el piso tubular lo hace mucho más cómodo.' },
+      { name: 'Diego Sandoval', city: 'Valdivia', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente para paseos tranquilos en verano, muy buena capacidad de carga.' }
+    ]
+  },
+  {
+    id: 'sofa-inflable-camping',
+    sku: 'KLB-SF01',
+    category: 'Outdoor',
+    name: 'Sofá Inflable Largo de Camping y Playa',
+    shortName: 'Sofá Inflable Camping',
+    images: ['images/sofa-inflable-camping-1.png'],
+    outOfStock: false,
+    showLowStock: false,
+    rating: 4.8,
+    buyers: 63,
+    price1: 9900,
+    compare1: 13500,
+    price2: 17990,
+    compare2: 27000,
+    subtitle: 'Sofá inflable liviano y alargado, fácil de inflar y guardar para playa, camping, piscina y parques.',
+    description:
+      'Descansa cómodo donde vayas sin cargar sillas pesadas. Su diseño ergonómico y alargado se infla en segundos y se guarda de forma compacta para llevar a camping, playa, piscina o paseos al aire libre.',
+    specs: [
+      'Diseño ergonómico y alargado para descansar cómodamente.',
+      'Fabricado con materiales resistentes y ultralivianos.',
+      'Estructura inflable fácil de inflar y desinflar en pocos momentos.',
+      'Portátil y compacto para transportar en viajes, camping y excursiones.',
+      'Ideal para playa, piscina, parques, camping e interiores.'
+    ],
+    reviews: [
+      { name: 'Fernanda Rojas', city: 'Viña del Mar', rating: 5, date: 'Hace 2 días', comment: 'Súper cómodo para la playa y no pesa nada en la mochila. A ese precio vale totalmente la pena.' },
+      { name: 'Lucas Morales', city: 'Pucón', rating: 5, date: 'Hace 5 días', comment: 'Llevamos dos al camping y fueron un éxito, se arman rapidísimo.' },
+      { name: 'Sofía Guzmán', city: 'Providencia, RM', rating: 4, date: 'Hace 2 semanas', comment: 'Práctico y cómodo para ir al parque en la tarde.' }
+    ]
+  },
+
+  /* ==================== AGOTADOS ==================== */
+  {
     id: 'lentes-inteligentes-fg713',
     sku: 'KLB-LN06',
     category: 'Tecnología',
@@ -164,6 +525,9 @@ const PRODUCTS = [
   }
 ];
 
+let currentCategory = 'Todos';
+let currentSearch = '';
+let currentSort = 'featured';
 let currentProduct = null;
 let currentBundle = 1;
 let currentImageIndex = 0;
@@ -193,6 +557,13 @@ function getInitials(fullName) {
     .slice(0, 2)
     .map(part => part[0].toUpperCase())
     .join('');
+}
+
+function normalizeText(str) {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 function buildWhatsAppUrl(message) {
@@ -303,24 +674,104 @@ function updateBrowserUrl(productId, replace = false) {
 }
 
 /* ==========================================================================
-   Renderizado de catálogo
+   Filtros, búsqueda y renderizado de catálogo
    ========================================================================== */
+
+function renderCategoryFilters() {
+  const container = document.getElementById('category-filters');
+  if (!container) return;
+
+  const categories = ['Todos', ...new Set(PRODUCTS.map(p => p.category))];
+  container.innerHTML = categories.map(cat => {
+    const count = cat === 'Todos'
+      ? PRODUCTS.length
+      : PRODUCTS.filter(p => p.category === cat).length;
+    const isActive = cat === currentCategory;
+    return `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${isActive}"
+        class="cat-pill-btn ${isActive ? 'active' : ''}"
+        onclick="setCategory('${cat}')"
+      >
+        ${cat} (${count})
+      </button>
+    `;
+  }).join('');
+}
+
+function setCategory(category) {
+  currentCategory = category;
+  renderCategoryFilters();
+  renderLobby();
+}
+
+function setSearchQuery(value) {
+  currentSearch = value.trim();
+  renderLobby();
+}
+
+function setSortOrder(order) {
+  currentSort = order;
+  renderLobby();
+}
+
+function resetCatalogFilters() {
+  currentCategory = 'Todos';
+  currentSearch = '';
+  currentSort = 'featured';
+  const input = document.getElementById('catalog-search');
+  if (input) input.value = '';
+  const select = document.getElementById('catalog-sort');
+  if (select) select.value = 'featured';
+  renderCategoryFilters();
+  renderLobby();
+}
 
 function renderLobby() {
   const grid = document.getElementById('products-grid');
-  // Disponibles primero, agotados al final
-  const ordered = [...PRODUCTS].sort((a, b) => Number(a.outOfStock) - Number(b.outOfStock));
-  const availableCount = ordered.filter(p => !p.outOfStock).length;
+  const queryNorm = normalizeText(currentSearch);
 
+  let filtered = PRODUCTS.filter(p => {
+    const matchCat = currentCategory === 'Todos' || p.category === currentCategory;
+    if (!matchCat) return false;
+    if (!queryNorm) return true;
+    const haystack = normalizeText(`${p.name} ${p.subtitle} ${p.category} ${p.sku}`);
+    return haystack.includes(queryNorm);
+  });
+
+  // Siempre deja disponibles primero y agotados al final
+  filtered = [...filtered].sort((a, b) => {
+    if (Boolean(a.outOfStock) !== Boolean(b.outOfStock)) {
+      return Number(a.outOfStock) - Number(b.outOfStock);
+    }
+    if (currentSort === 'price-asc') return a.price1 - b.price1;
+    if (currentSort === 'price-desc') return b.price1 - a.price1;
+    return 0;
+  });
+
+  const availableCount = filtered.filter(p => !p.outOfStock).length;
   const countEl = document.getElementById('catalog-count');
   if (countEl) {
-    countEl.textContent = `${availableCount} disponibles / ${ordered.length} referencias`;
+    countEl.textContent = `${availableCount} disponibles · ${filtered.length} mostrados`;
   }
 
-  grid.innerHTML = ordered.map(p => {
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-catalog">
+        <p>No encontramos productos para “${currentSearch}”.</p>
+        <button type="button" class="btn-outline" onclick="resetCatalogFilters()">Ver todo el catálogo</button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
     const discountPct = getDiscountPercent(p.price1, p.compare1);
     const isOut = Boolean(p.outOfStock);
     const coverImage = p.images[0];
+    const photoCount = p.images ? p.images.length : 1;
 
     const stockBadgeHtml = !isOut && p.showLowStock
       ? `<span class="badge-stock"><span class="pulse-dot"></span>${p.stockBadge}</span>`
@@ -329,6 +780,10 @@ function renderLobby() {
     const discountBadgeHtml = isOut
       ? ''
       : `<span class="badge-discount">-${discountPct}%</span>`;
+
+    const photoCountHtml = !isOut && photoCount > 1
+      ? `<span class="card-photo-count">${photoCount} fotos</span>`
+      : '';
 
     const soldOutOverlayHtml = isOut
       ? `
@@ -343,7 +798,7 @@ function renderLobby() {
       ? `<span class="card-stock-pill is-out">Sin stock</span>`
       : p.showLowStock
       ? `<span class="card-stock-pill is-low">${p.stock} en bodega</span>`
-      : `<span class="card-stock-pill is-ok">Disponible</span>`;
+      : `<span class="card-stock-pill is-ok">Envío gratis</span>`;
 
     return `
       <article
@@ -359,6 +814,7 @@ function renderLobby() {
           <div class="card-media">
             ${stockBadgeHtml}
             ${discountBadgeHtml}
+            ${photoCountHtml}
             ${soldOutOverlayHtml}
             <img
               src="${encodeURI(coverImage)}"
@@ -399,19 +855,30 @@ function renderLobby() {
 }
 
 /* ==========================================================================
-   Vista de detalle de producto
+   Vista de detalle de producto y galería interactiva
    ========================================================================== */
 
 function renderGallery(product) {
   const mainImg = document.getElementById('detail-img');
   const thumbs = document.getElementById('detail-thumbs');
+  const prevBtn = document.getElementById('gallery-prev-btn');
+  const nextBtn = document.getElementById('gallery-next-btn');
+  const counter = document.getElementById('detail-photo-counter');
   const images = product.images && product.images.length ? product.images : [''];
 
   currentImageIndex = 0;
   mainImg.src = encodeURI(images[0]);
   mainImg.alt = product.name;
 
-  if (images.length > 1) {
+  const hasMulti = images.length > 1;
+  if (prevBtn) prevBtn.classList.toggle('hidden', !hasMulti);
+  if (nextBtn) nextBtn.classList.toggle('hidden', !hasMulti);
+  if (counter) {
+    counter.classList.toggle('hidden', !hasMulti);
+    counter.textContent = `1 / ${images.length}`;
+  }
+
+  if (hasMulti) {
     thumbs.classList.remove('hidden');
     thumbs.innerHTML = images.map((src, idx) => `
       <button
@@ -430,12 +897,25 @@ function renderGallery(product) {
 }
 
 function selectGalleryImage(index) {
-  if (!currentProduct || !currentProduct.images[index]) return;
+  if (!currentProduct || !currentProduct.images || !currentProduct.images[index]) return;
   currentImageIndex = index;
   document.getElementById('detail-img').src = encodeURI(currentProduct.images[index]);
+
+  const counter = document.getElementById('detail-photo-counter');
+  if (counter && currentProduct.images.length > 1) {
+    counter.textContent = `${index + 1} / ${currentProduct.images.length}`;
+  }
+
   document.querySelectorAll('#detail-thumbs .gallery-thumb').forEach((btn, i) => {
     btn.classList.toggle('active', i === index);
   });
+}
+
+function stepGalleryImage(delta) {
+  if (!currentProduct || !currentProduct.images || currentProduct.images.length <= 1) return;
+  const total = currentProduct.images.length;
+  const nextIndex = (currentImageIndex + delta + total) % total;
+  selectGalleryImage(nextIndex);
 }
 
 function renderTransferPanel() {
@@ -817,8 +1297,14 @@ function toggleTheme() {
 }
 
 /* ==========================================================================
-   Inicialización
+   Inicialización y soporte de teclado en galería
    ========================================================================== */
+
+window.addEventListener('keydown', (e) => {
+  if (!currentProduct) return;
+  if (e.key === 'ArrowLeft') stepGalleryImage(-1);
+  if (e.key === 'ArrowRight') stepGalleryImage(1);
+});
 
 window.addEventListener('popstate', () => {
   const id = getProductIdFromUrl();
@@ -832,6 +1318,7 @@ window.addEventListener('popstate', () => {
 document.addEventListener('DOMContentLoaded', () => {
   syncThemeUI(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   initAnalytics();
+  renderCategoryFilters();
   renderLobby();
   renderFaq('faq-container-lobby');
   renderFaq('faq-container-detail');

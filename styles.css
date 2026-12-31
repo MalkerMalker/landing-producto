@@ -583,6 +583,151 @@ main {
 }
 
 /* ==========================================================================
+   Barra de búsqueda, orden y categorías
+   ========================================================================== */
+
+.catalog-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--muted-light);
+  pointer-events: none;
+}
+
+.catalog-search-input {
+  width: 100%;
+  background: var(--surface-subtle);
+  color: var(--ink-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px 9px 36px;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.catalog-search-input::placeholder {
+  color: var(--muted-light);
+}
+
+.catalog-search-input:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.catalog-sort-select {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.catalog-sort-select:focus {
+  border-color: var(--blue);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.category-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pill-btn {
+  flex-shrink: 0;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cat-pill-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.cat-pill-btn.active {
+  background: var(--purple-accent);
+  border-color: var(--purple-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.empty-catalog {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.empty-catalog p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.card-photo-count {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 2;
+  background: rgba(17, 17, 17, 0.72);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
    Grilla y Tarjetas de Producto
    ========================================================================== */
 
@@ -1129,15 +1274,61 @@ main {
   right: 14px;
 }
 
+.gallery-counter {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(17, 17, 17, 0.74);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
 .gallery-stage {
+  position: relative;
   width: 100%;
   height: 320px;
   margin: 0 auto;
-  padding: 12px;
+  padding: 12px 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.gallery-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #222222;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gallery-nav-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.gallery-prev {
+  left: 4px;
+}
+
+.gallery-next {
+  right: 4px;
 }
 
 .gallery-stage img {
@@ -2057,6 +2248,16 @@ body.has-mobile-bar .site-footer {
    ========================================================================== */
 
 @media (min-width: 640px) {
+  .catalog-search-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .catalog-sort-select {
+    width: 220px;
+    flex-shrink: 0;
+  }
+
   .nav-link-desktop {
     display: inline-block;
   }

@@ -198,6 +198,40 @@
             <span id="catalog-count" class="section-meta"></span>
           </div>
 
+          <!-- Barra de búsqueda, categorías y orden -->
+          <div class="catalog-toolbar">
+            <div class="catalog-search-row">
+              <div class="search-input-wrap">
+                <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+                </svg>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  class="catalog-search-input"
+                  placeholder="Buscar taladro, rotomartillo, balanza, cafetera, camping..."
+                  oninput="setSearchQuery(this.value)"
+                  aria-label="Buscar productos en el catálogo"
+                />
+              </div>
+
+              <select
+                id="catalog-sort"
+                class="catalog-sort-select"
+                onchange="setSortOrder(this.value)"
+                aria-label="Ordenar productos"
+              >
+                <option value="featured">Ordenar: Destacados</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+              </select>
+            </div>
+
+            <div id="category-filters" class="category-pills" role="tablist" aria-label="Filtrar por categoría">
+              <!-- Renderizado por app.js -->
+            </div>
+          </div>
+
           <div id="products-grid" class="products-grid">
             <!-- Renderizado por app.js -->
           </div>
@@ -301,8 +335,31 @@
           <div class="detail-gallery-col">
             <div class="gallery-card">
               <span id="detail-discount-badge" class="badge-discount"></span>
+              <span id="detail-photo-counter" class="gallery-counter hidden"></span>
               <div class="gallery-stage">
+                <button
+                  type="button"
+                  id="gallery-prev-btn"
+                  class="gallery-nav-btn gallery-prev hidden"
+                  onclick="stepGalleryImage(-1)"
+                  aria-label="Foto anterior"
+                >
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
                 <img id="detail-img" src="" alt="" />
+                <button
+                  type="button"
+                  id="gallery-next-btn"
+                  class="gallery-nav-btn gallery-next hidden"
+                  onclick="stepGalleryImage(1)"
+                  aria-label="Siguiente foto"
+                >
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
               </div>
               <div id="detail-thumbs" class="gallery-thumbs hidden"></div>
             </div>
