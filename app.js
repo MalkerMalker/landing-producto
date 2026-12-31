@@ -49,12 +49,12 @@ const FAQS = [
     a: 'Dentro de cada producto haz clic en “Pagar por transferencia (Mercado Pago)” para ver los datos de la cuenta y copiarlos en un toque. Luego envíanos el comprobante y tu dirección por WhatsApp para coordinar el despacho.'
   },
   {
-    q: '¿Con qué couriers envían y cuánto demora?',
-    a: 'Despachamos desde Santiago en 24 a 48 horas hábiles vía Blue Express, Starken o Chilexpress con número de seguimiento. En la Región Metropolitana llega habitualmente en 1 a 3 días hábiles y en regiones entre 2 a 5 días hábiles.'
+    q: '¿A qué zonas envían y cuánto demora?',
+    a: 'Realizamos envíos exclusivamente dentro de la Región Metropolitana (Santiago y comunas de la RM). El despacho se coordina en 24 a 48 horas hábiles y suele llegar en 1 a 3 días hábiles. Por el momento no realizamos envíos a otras regiones.'
   },
   {
-    q: '¿Los precios de Año Nuevo incluyen envío gratis?',
-    a: 'Sí. Todos los productos del catálogo ya muestran su precio rebajado de Año Nuevo e incluyen envío gratis a todo Chile.'
+    q: '¿El envío dentro de la Región Metropolitana tiene costo?',
+    a: 'No. Todos los productos del catálogo incluyen envío gratis exclusivamente dentro de la Región Metropolitana.'
   },
   {
     q: '¿Qué pasa si mi producto llega con alguna falla o daño?',
@@ -99,8 +99,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Marcelo Fuentes', city: 'Maipú, RM', rating: 5, date: 'Hace 4 días', comment: 'Lo usé para instalar cortinas y armar un mueble de cocina. Cómodo el mango y la batería aguanta harto.' },
-      { name: 'Carolina Muñoz', city: 'Concepción', rating: 5, date: 'Hace 1 semana', comment: 'Llegó rápido y bien embalado. El maletín trae lo justo para resolver todo en la casa.' },
-      { name: 'Cristián Rojas', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Buena fuerza para trabajos domésticos y el modo reversible responde muy bien.' }
+      { name: 'Carolina Muñoz', city: 'Providencia, RM', rating: 5, date: 'Hace 1 semana', comment: 'Llegó rápido y bien embalado. El maletín trae lo justo para resolver todo en la casa.' },
+      { name: 'Cristián Rojas', city: 'Ñuñoa, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Buena fuerza para trabajos domésticos y el modo reversible responde muy bien.' }
     ]
   },
   {
@@ -138,8 +138,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Rodrigo Paredes', city: 'Puente Alto, RM', rating: 5, date: 'Hace 5 días', comment: 'Lo ocupamos en instalación de soportes en muro de hormigón y respondió firme, buen agarre auxiliar.' },
-      { name: 'Hernán Figueroa', city: 'Rancagua', rating: 5, date: 'Hace 1 semana', comment: 'Sólido y muy cómodo para trabajar jornadas largas. Llegó bien protegido por Blue Express.' },
-      { name: 'Patricio Leiva', city: 'Temuco', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente fuerza de impacto para ladrillo y concreto. Cumple totalmente con lo que necesitaba.' }
+      { name: 'Hernán Figueroa', city: 'La Florida, RM', rating: 5, date: 'Hace 1 semana', comment: 'Sólido y muy cómodo para trabajar jornadas largas. Llegó rápido y bien protegido.' },
+      { name: 'Patricio Leiva', city: 'San Miguel, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente fuerza de impacto para ladrillo y concreto. Cumple totalmente con lo que necesitaba.' }
     ]
   },
   {
@@ -177,8 +177,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Jorge Salgado', city: 'Quilicura, RM', rating: 5, date: 'Hace 3 días', comment: 'La usamos en nuestra bodega para pesar encomiendas y cajas antes de despachar. Muy precisa y firme.' },
-      { name: 'Paola Riquelme', city: 'Talca', rating: 5, date: 'Hace 1 semana', comment: 'Excelente para mi verdulería, la pantalla se lee clarito y aguanta sacos pesados sin moverse.' },
-      { name: 'Luis Espinoza', city: 'Antofagasta', rating: 5, date: 'Hace 2 semanas', comment: 'Buena plataforma metálica y súper práctica para guardar cuando se pliega el mástil.' }
+      { name: 'Paola Riquelme', city: 'Estación Central, RM', rating: 5, date: 'Hace 1 semana', comment: 'Excelente para mi verdulería, la pantalla se lee clarito y aguanta sacos pesados sin moverse.' },
+      { name: 'Luis Espinoza', city: 'San Bernardo, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Buena plataforma metálica y súper práctica para guardar cuando se pliega el mástil.' }
     ]
   },
 
@@ -218,8 +218,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Felipe Contreras', city: 'San Bernardo, RM', rating: 5, date: 'Hace 2 días', comment: 'Ideal para partir con drones. Es estable con poco viento y las luces LED se ven geniales al atardecer.' },
-      { name: 'Camila Navarro', city: 'Viña del Mar', rating: 5, date: 'Hace 1 semana', comment: 'Se lo regalé a mi hermano y se conectó fácil al iPhone. Llegó bien protegido.' },
-      { name: 'Matías Valenzuela', city: 'Concepción', rating: 4, date: 'Hace 2 semanas', comment: 'Entretenido y liviano para volar en el parque. Ojo con tener 3 pilas AA a mano para el control.' }
+      { name: 'Camila Navarro', city: 'Las Condes, RM', rating: 5, date: 'Hace 1 semana', comment: 'Se lo regalé a mi hermano y se conectó fácil al iPhone. Llegó bien protegido.' },
+      { name: 'Matías Valenzuela', city: 'Macul, RM', rating: 4, date: 'Hace 2 semanas', comment: 'Entretenido y liviano para volar en el parque. Ojo con tener 3 pilas AA a mano para el control.' }
     ]
   },
   {
@@ -254,8 +254,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Andrea Morales', city: 'Ñuñoa, RM', rating: 5, date: 'Hace 3 días', comment: 'Súper útil cuando llegan encomiendas y no estoy en el depto. Se instaló en 5 minutos.' },
-      { name: 'Claudio Vega', city: 'Valparaíso', rating: 5, date: 'Hace 1 semana', comment: 'Avisa al tiro al celular cuando tocan el timbre y se escucha claro al hablar con quien está afuera.' },
-      { name: 'Francisca Díaz', city: 'La Serena', rating: 4, date: 'Hace 2 semanas', comment: 'Compacto, fácil de vincular al WiFi y da mucha tranquilidad en la entrada de la casa.' }
+      { name: 'Claudio Vega', city: 'Santiago Centro, RM', rating: 5, date: 'Hace 1 semana', comment: 'Avisa al tiro al celular cuando tocan el timbre y se escucha claro al hablar con quien está afuera.' },
+      { name: 'Francisca Díaz', city: 'La Reina, RM', rating: 4, date: 'Hace 2 semanas', comment: 'Compacto, fácil de vincular al WiFi y da mucha tranquilidad en la entrada de la casa.' }
     ]
   },
   {
@@ -290,8 +290,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Ignacio Vera', city: 'Las Condes, RM', rating: 5, date: 'Hace 2 días', comment: 'Trabajo 9 horas al día en PC y se nota altiro el alivio en la muñeca. Al segundo día ya te acostumbras.' },
-      { name: 'Daniela Ortiz', city: 'Concepción', rating: 5, date: 'Hace 6 días', comment: 'Muy suave al tacto, liviano y responde súper preciso en mi notebook.' },
-      { name: 'Tomás Reyes', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente relación precio-calidad para teletrabajo, los botones laterales son muy prácticos.' }
+      { name: 'Daniela Ortiz', city: 'Providencia, RM', rating: 5, date: 'Hace 6 días', comment: 'Muy suave al tacto, liviano y responde súper preciso en mi notebook.' },
+      { name: 'Tomás Reyes', city: 'Ñuñoa, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente relación precio-calidad para teletrabajo, los botones laterales son muy prácticos.' }
     ]
   },
   {
@@ -325,7 +325,7 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Sergio Bustos', city: 'La Florida, RM', rating: 5, date: 'Hace 4 días', comment: 'Lo uso manejando todo el día en reparto y es súper cómodo, no se cae y se vincula rápido.' },
-      { name: 'Mauricio Peña', city: 'Puerto Montt', rating: 5, date: 'Hace 1 semana', comment: 'Liviano y práctico para contestar llamadas de la oficina sin andar con ambos oídos tapados.' },
+      { name: 'Mauricio Peña', city: 'Independencia, RM', rating: 5, date: 'Hace 1 semana', comment: 'Liviano y práctico para contestar llamadas de la oficina sin andar con ambos oídos tapados.' },
       { name: 'Lorena Campos', city: 'Santiago Centro', rating: 4, date: 'Hace 2 semanas', comment: 'Cumple perfecto para llamadas diarias, muy fácil de emparejar.' }
     ]
   },
@@ -360,8 +360,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Bastián Castro', city: 'Maipú, RM', rating: 5, date: 'Hace 3 días', comment: 'Por el precio están súper buenos, muy livianos y no molestan después de varias horas.' },
-      { name: 'Nicolás Godoy', city: 'Antofagasta', rating: 5, date: 'Hace 1 semana', comment: 'Se conectaron rápido al teléfono y al PC. Llegaron bien embalados.' },
-      { name: 'Javiera Pinto', city: 'Rancagua', rating: 4, date: 'Hace 2 semanas', comment: 'Cómodos y prácticos para jugar en el celular y caminar sin cables.' }
+      { name: 'Nicolás Godoy', city: 'Pudahuel, RM', rating: 5, date: 'Hace 1 semana', comment: 'Se conectaron rápido al teléfono y al PC. Llegaron bien embalados.' },
+      { name: 'Javiera Pinto', city: 'Peñalolén, RM', rating: 4, date: 'Hace 2 semanas', comment: 'Cómodos y prácticos para jugar en el celular y caminar sin cables.' }
     ]
   },
 
@@ -401,8 +401,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Verónica Bravo', city: 'Providencia, RM', rating: 5, date: 'Hace 2 días', comment: 'Calienta rápido y rinde perfecto para las mañanas en la casa. La jarra de 1,5L es súper práctica.' },
-      { name: 'Esteban Tapia', city: 'Valdivia', rating: 5, date: 'Hace 1 semana', comment: 'La compramos para la oficina y funciona impecable todos los días. Muy buen precio.' },
-      { name: 'Claudia Herrera', city: 'Viña del Mar', rating: 5, date: 'Hace 2 semanas', comment: 'Simple de usar, elegante en la cocina y llegó rapidísimo.' }
+      { name: 'Esteban Tapia', city: 'Vitacura, RM', rating: 5, date: 'Hace 1 semana', comment: 'La compramos para la oficina y funciona impecable todos los días. Muy buen precio.' },
+      { name: 'Claudia Herrera', city: 'La Cisterna, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Simple de usar, elegante en la cocina y llegó rapidísimo.' }
     ]
   },
   {
@@ -437,8 +437,8 @@ const PRODUCTS = [
     ],
     reviews: [
       { name: 'Constanza Lagos', city: 'Peñalolén, RM', rating: 5, date: 'Hace 3 días', comment: 'Quedó preciosa en la baranda del balcón, se prende sola apenas oscurece y da una luz súper cálida.' },
-      { name: 'Pablo Mendoza', city: 'La Serena', rating: 5, date: 'Hace 1 semana', comment: 'Excelente no tener que tirar alargadores al patio. Compré dos para cubrir toda la terraza.' },
-      { name: 'Natalia Silva', city: 'Concepción', rating: 5, date: 'Hace 2 semanas', comment: 'Muy lindas las estrellas y el panel solar carga súper bien incluso en días nublados.' }
+      { name: 'Pablo Mendoza', city: 'Colina, RM', rating: 5, date: 'Hace 1 semana', comment: 'Excelente no tener que tirar alargadores al patio. Compré dos para cubrir toda la terraza.' },
+      { name: 'Natalia Silva', city: 'La Reina, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Muy lindas las estrellas y el panel solar carga súper bien incluso en días nublados.' }
     ]
   },
 
@@ -477,9 +477,9 @@ const PRODUCTS = [
       'Plegable y portátil para transportar fácilmente en el maletero.'
     ],
     reviews: [
-      { name: 'Sebastián Molina', city: 'Villarrica', rating: 5, date: 'Hace 4 días', comment: 'Lo estrenamos en el lago el fin de semana, súper estable para dos adultos y cabe doblado sin problema en el auto.' },
-      { name: 'Giselle Alarcón', city: 'Santiago', rating: 5, date: 'Hace 1 semana', comment: 'Material grueso y firme, se infla rápido y el piso tubular lo hace mucho más cómodo.' },
-      { name: 'Diego Sandoval', city: 'Valdivia', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente para paseos tranquilos en verano, muy buena capacidad de carga.' }
+      { name: 'Sebastián Molina', city: 'Buin, RM', rating: 5, date: 'Hace 4 días', comment: 'Lo estrenamos el fin de semana, súper estable para dos adultos y cabe doblado sin problema en el auto.' },
+      { name: 'Giselle Alarcón', city: 'Santiago, RM', rating: 5, date: 'Hace 1 semana', comment: 'Material grueso y firme, se infla rápido y el piso tubular lo hace mucho más cómodo.' },
+      { name: 'Diego Sandoval', city: 'Puente Alto, RM', rating: 5, date: 'Hace 2 semanas', comment: 'Excelente para paseos tranquilos en verano, muy buena capacidad de carga.' }
     ]
   },
   {
@@ -512,8 +512,8 @@ const PRODUCTS = [
       'Ideal para playa, piscina, parques, camping e interiores.'
     ],
     reviews: [
-      { name: 'Fernanda Rojas', city: 'Viña del Mar', rating: 5, date: 'Hace 2 días', comment: 'Súper cómodo para la playa y no pesa nada en la mochila. A ese precio vale totalmente la pena.' },
-      { name: 'Lucas Morales', city: 'Pucón', rating: 5, date: 'Hace 5 días', comment: 'Llevamos dos al camping y fueron un éxito, se arman rapidísimo.' },
+      { name: 'Fernanda Rojas', city: 'Las Condes, RM', rating: 5, date: 'Hace 2 días', comment: 'Súper cómodo para llevar de paseo y no pesa nada en la mochila. A ese precio vale totalmente la pena.' },
+      { name: 'Lucas Morales', city: 'Maipú, RM', rating: 5, date: 'Hace 5 días', comment: 'Llevamos dos al camping y fueron un éxito, se arman rapidísimo.' },
       { name: 'Sofía Guzmán', city: 'Providencia, RM', rating: 4, date: 'Hace 2 semanas', comment: 'Práctico y cómodo para ir al parque en la tarde.' }
     ]
   },
@@ -823,7 +823,7 @@ function renderLobby() {
       ? `<span class="card-stock-pill is-out">Sin stock</span>`
       : p.showLowStock
       ? `<span class="card-stock-pill is-low">${p.stock} en bodega</span>`
-      : `<span class="card-stock-pill is-ok">Envío gratis</span>`;
+      : `<span class="card-stock-pill is-ok">Envío gratis solo RM</span>`;
 
     return `
       <article
@@ -1071,7 +1071,7 @@ function openProduct(id, pushHistory = true) {
   document.getElementById('reviews-avg-stars').textContent = renderStars(product.rating);
   document.getElementById('reviews-total-label').textContent = product.reviews.length;
   document.getElementById('reviews-buyers-count').textContent = `${product.buyers} compras`;
-  document.getElementById('reviews-buyers-summary').textContent = 'Opiniones verificadas de clientes en Chile';
+  document.getElementById('reviews-buyers-summary').textContent = 'Opiniones verificadas de clientes en la Región Metropolitana';
 
   document.getElementById('detail-reviews-grid').innerHTML = product.reviews.map(r => `
     <article class="review-card">
@@ -1136,8 +1136,8 @@ function selectBundle(qty) {
   const unitHasDiscount = Boolean(currentProduct.compare1 && currentProduct.compare1 > currentProduct.price1);
   if (bundleSub1El) {
     bundleSub1El.textContent = unitHasDiscount
-      ? 'Precio rebajado con envío gratis'
-      : 'Precio regular con envío gratis';
+      ? 'Precio rebajado · Envío gratis solo RM'
+      : 'Precio regular · Envío gratis solo RM';
   }
 
   if (hasDiscount) {
@@ -1160,7 +1160,7 @@ function selectBundle(qty) {
     badgeEl.textContent = '';
     badgeEl.classList.add('hidden');
     if (promoKickerEl) {
-      promoKickerEl.textContent = 'Precio regular · Envío gratis incluido';
+      promoKickerEl.textContent = 'Precio regular · Envío gratis solo en la RM';
     }
   }
 
@@ -1174,7 +1174,7 @@ function selectBundle(qty) {
   const waUrl = buildWhatsAppUrl(waMsg);
 
   document.getElementById('detail-wa-btn').href = waUrl;
-  document.getElementById('mobile-bar-qty').textContent = `${qty} ${unitLabel} · Envío gratis`;
+  document.getElementById('mobile-bar-qty').textContent = `${qty} ${unitLabel} · Envío gratis solo RM`;
   document.getElementById('mobile-bar-price').textContent = formatCLP(price);
   document.getElementById('mobile-bar-wa').href = waUrl;
 
