@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kaliber Chile — Datos del catálogo, navegación compartible y pagos
+   Kaliber Chile — Catálogo, URLs compartibles, transferencia Mercado Pago
    ========================================================================== */
 
 const STORE_CONFIG = {
@@ -18,7 +18,7 @@ const TRANSFER_CONFIG = {
   email: 'kaliberchile@gmail.com'
 };
 
-// Pega tus IDs cuando los crees para activar medición automática de anuncios y tráfico
+// Pega tus IDs cuando los tengas para activar analítica automática
 const ANALYTICS_CONFIG = {
   metaPixelId: '',      // Ej: '123456789012345'
   ga4MeasurementId: ''  // Ej: 'G-XXXXXXXXXX'
@@ -27,11 +27,11 @@ const ANALYTICS_CONFIG = {
 const WARRANTY_POINTS = [
   {
     title: 'Falla de fábrica',
-    detail: 'Si el producto presenta algún defecto al encenderlo o probarlo, gestionamos cambio o solución sin vueltas.'
+    detail: 'Si el producto presenta algún defecto al encenderlo o probarlo, gestionamos cambio o solución sin trámites complejos.'
   },
   {
     title: 'Daño en el transporte',
-    detail: 'Si el paquete llega golpeado o con alguna pieza rota, envíanos foto por WhatsApp al recibirlo.'
+    detail: 'Si el paquete llega golpeado o con alguna pieza dañada, envíanos foto por WhatsApp al recibirlo.'
   },
   {
     title: 'Pedido incompleto o distinto',
@@ -39,7 +39,7 @@ const WARRANTY_POINTS = [
   },
   {
     title: 'Atención directa en Chile',
-    detail: 'Soporte real por WhatsApp (+56 9 3192 5956) o correo (kaliberchile@gmail.com) sin tickets eternos.'
+    detail: 'Soporte real por WhatsApp (+56 9 3192 5956) o correo (kaliberchile@gmail.com).'
   }
 ];
 
@@ -53,8 +53,8 @@ const FAQS = [
     a: 'Despachamos desde Santiago en 24 a 48 horas hábiles vía Blue Express, Starken o Chilexpress con número de seguimiento. En la Región Metropolitana llega habitualmente en 1 a 3 días hábiles y en regiones entre 2 a 5 días hábiles.'
   },
   {
-    q: '¿El envío tiene costo adicional?',
-    a: 'No. Todos los productos del catálogo incluyen envío gratis a todo Chile.'
+    q: '¿Los precios de Año Nuevo incluyen envío gratis?',
+    a: 'Sí. Todos los productos del catálogo ya muestran su precio rebajado de Año Nuevo e incluyen envío gratis a todo Chile.'
   },
   {
     q: '¿Qué pasa si mi producto llega con alguna falla o daño?',
@@ -62,7 +62,7 @@ const FAQS = [
   }
 ];
 
-// Para agregar más fotos a un producto, añade más rutas dentro del array `images`
+// Para sumar más fotos por producto, agrega las rutas dentro del array `images`
 const PRODUCTS = [
   {
     id: 'kit-taladro-bateria',
@@ -159,7 +159,7 @@ const PRODUCTS = [
       'Hasta 120 minutos de uso continuo por carga.'
     ],
     reviews: [
-      { name: 'Sebastián Araya', city: 'Providencia, RM', rating: 5, date: 'Hace 3 días', comment: 'Los uso caminando a la pega para contestar llamadas sin sacar el teléfono.' }
+      { name: 'Sebastián Araya', city: 'Providencia, RM', rating: 5, date: 'Hace 3 días', comment: 'Los uso caminando a la pega y para contestar llamadas sin sacar el teléfono.' }
     ]
   }
 ];
@@ -167,6 +167,7 @@ const PRODUCTS = [
 let currentProduct = null;
 let currentBundle = 1;
 let currentImageIndex = 0;
+let toastTimer = null;
 
 /* ==========================================================================
    Utilidades
@@ -185,8 +186,28 @@ function renderStars(rating) {
   return '★'.repeat(full) + '☆'.repeat(5 - full);
 }
 
+function getInitials(fullName) {
+  return fullName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
+}
+
 function buildWhatsAppUrl(message) {
   return 'https://wa.me/' + STORE_CONFIG.phone + '?text=' + encodeURIComponent(message);
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2200);
 }
 
 function copyTextToClipboard(text) {
@@ -287,13 +308,13 @@ function updateBrowserUrl(productId, replace = false) {
 
 function renderLobby() {
   const grid = document.getElementById('products-grid');
-  // Ordena disponibles primero y agotados al final
+  // Disponibles primero, agotados al final
   const ordered = [...PRODUCTS].sort((a, b) => Number(a.outOfStock) - Number(b.outOfStock));
   const availableCount = ordered.filter(p => !p.outOfStock).length;
 
   const countEl = document.getElementById('catalog-count');
   if (countEl) {
-    countEl.textContent = `${availableCount} disponibles · ${ordered.length} en catálogo`;
+    countEl.textContent = `${availableCount} disponibles / ${ordered.length} referencias`;
   }
 
   grid.innerHTML = ordered.map(p => {
@@ -310,42 +331,56 @@ function renderLobby() {
       : `<span class="badge-discount">-${discountPct}%</span>`;
 
     const soldOutOverlayHtml = isOut
-      ? `<div class="sold-out-overlay"><span class="sold-out-stamp">Agotado</span></div>`
+      ? `
+        <div class="sold-out-overlay">
+          <span class="sold-out-stamp">Agotado</span>
+          <span class="sold-out-sub">Sin stock temporal</span>
+        </div>
+      `
       : '';
 
-    const stockNoteHtml = isOut
-      ? `<div class="card-stock-note is-out">Agotado temporalmente</div>`
+    const stockPillHtml = isOut
+      ? `<span class="card-stock-pill is-out">Sin stock</span>`
       : p.showLowStock
-      ? `<div class="card-stock-note is-low">Quedan ${p.stock} unidades en bodega Santiago</div>`
-      : `<div class="card-stock-note is-ok">Disponible para despacho inmediato</div>`;
+      ? `<span class="card-stock-pill is-low">${p.stock} en bodega</span>`
+      : `<span class="card-stock-pill is-ok">Disponible</span>`;
 
     return `
       <article
         ${isOut ? 'aria-disabled="true"' : `onclick="openProduct('${p.id}')"`}
         class="product-card ${isOut ? 'is-sold-out' : 'is-available'}"
       >
-        <div class="card-media">
-          ${stockBadgeHtml}
-          ${discountBadgeHtml}
-          ${soldOutOverlayHtml}
-          <img
-            src="${encodeURI(coverImage)}"
-            alt="${p.name}"
-            loading="lazy"
-            class="${isOut ? 'is-grayscale' : ''}"
-          />
+        <div class="card-top-spec">
+          <span class="card-sku">${p.sku}</span>
+          <span class="card-cat-pill">${p.category}</span>
         </div>
+
+        <div class="card-media-wrap">
+          <div class="card-media">
+            ${stockBadgeHtml}
+            ${discountBadgeHtml}
+            ${soldOutOverlayHtml}
+            <img
+              src="${encodeURI(coverImage)}"
+              alt="${p.name}"
+              loading="lazy"
+              class="${isOut ? 'is-grayscale' : ''}"
+            />
+          </div>
+        </div>
+
         <div class="card-body">
-          <div class="card-meta-row">
-            <span class="card-category">${p.category}</span>
+          <div class="card-rating-row">
             <span class="card-rating">
               <span class="star">★</span> ${p.rating.toFixed(1)}
               <span class="buyers">(${p.buyers})</span>
             </span>
+            ${stockPillHtml}
           </div>
+
           <h3 class="card-title">${p.name}</h3>
           <p class="card-subtitle">${p.subtitle}</p>
-          ${stockNoteHtml}
+
           <div class="card-footer">
             <div class="price-block ${isOut ? 'is-muted' : ''}">
               <span class="price-old">${formatCLP(p.compare1)}</span>
@@ -354,7 +389,7 @@ function renderLobby() {
             ${
               isOut
                 ? `<span class="card-cta is-disabled">Agotado</span>`
-                : `<span class="card-cta">Ver producto</span>`
+                : `<span class="card-cta">Ver ficha <span aria-hidden="true">→</span></span>`
             }
           </div>
         </div>
@@ -439,6 +474,7 @@ function renderTransferPanel() {
             <button
               type="button"
               class="copy-btn"
+              data-label="${f.label}"
               data-copy="${f.value}"
               onclick="copyTransferField(this)"
             >
@@ -486,7 +522,6 @@ function openProduct(id, pushHistory = true) {
   document.getElementById('detail-subtitle').textContent = product.subtitle;
   document.getElementById('detail-description').textContent = product.description;
 
-  // Alerta de stock
   const stockContainer = document.getElementById('detail-stock-container');
   if (product.showLowStock) {
     stockContainer.innerHTML = `
@@ -504,26 +539,22 @@ function openProduct(id, pushHistory = true) {
     stockContainer.innerHTML = '';
   }
 
-  // Selector de cantidad
   const extraSaving = product.price1 * 2 - product.price2;
   document.getElementById('bundle-price-1').textContent = formatCLP(product.price1);
   document.getElementById('bundle-price-2').textContent = formatCLP(product.price2);
   document.getElementById('bundle-extra-saving').textContent = `Ahorras ${formatCLP(extraSaving)} extra`;
 
-  // Panel de transferencia
   renderTransferPanel();
 
-  // Especificaciones
   document.getElementById('detail-specs').innerHTML = product.specs.map(s => `
     <li>
-      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
       <span>${s}</span>
     </li>
   `).join('');
 
-  // Garantía
   document.getElementById('detail-warranties').innerHTML = WARRANTY_POINTS.map(w => `
     <div class="warranty-point">
       <strong>${w.title}</strong>
@@ -531,12 +562,11 @@ function openProduct(id, pushHistory = true) {
     </div>
   `).join('');
 
-  // Reseñas
   document.getElementById('reviews-avg').textContent = product.rating.toFixed(1);
   document.getElementById('reviews-avg-stars').textContent = renderStars(product.rating);
   document.getElementById('reviews-total-label').textContent = product.reviews.length;
   document.getElementById('reviews-buyers-count').textContent = `${product.buyers} compras`;
-  document.getElementById('reviews-buyers-summary').textContent = `Opiniones verificadas de clientes en Chile`;
+  document.getElementById('reviews-buyers-summary').textContent = 'Opiniones verificadas de clientes en Chile';
 
   document.getElementById('detail-reviews-grid').innerHTML = product.reviews.map(r => `
     <article class="review-card">
@@ -548,11 +578,14 @@ function openProduct(id, pushHistory = true) {
         <p class="review-text">“${r.comment}”</p>
       </div>
       <div class="review-author">
-        <div>
-          <strong>${r.name}</strong>
-          <span>${r.city}</span>
+        <div class="review-author-left">
+          <span class="review-avatar" aria-hidden="true">${getInitials(r.name)}</span>
+          <div>
+            <strong>${r.name}</strong>
+            <span>${r.city}</span>
+          </div>
         </div>
-        <span class="verified-tag">Compra verificada</span>
+        <span class="verified-tag">Verificada</span>
       </div>
     </article>
   `).join('');
@@ -595,17 +628,14 @@ function selectBundle(qty) {
   document.getElementById('bundle-btn-2').classList.toggle('active', !isOne);
 
   const unitLabel = qty === 1 ? 'unidad' : 'unidades';
-  const waMsg = `Hola Kaliber! Quiero pedir: ${currentProduct.name} (${qty} ${unitLabel}) por ${formatCLP(price)}. ¿Cómo coordinamos el envío?`;
+  const waMsg = `Hola Kaliber! Quiero aprovechar el precio de Año Nuevo: ${currentProduct.name} (${qty} ${unitLabel}) por ${formatCLP(price)}. ¿Cómo coordinamos el envío?`;
   const waUrl = buildWhatsAppUrl(waMsg);
 
   document.getElementById('detail-wa-btn').href = waUrl;
-
-  // Barra móvil sticky
   document.getElementById('mobile-bar-qty').textContent = `${qty} ${unitLabel} · Envío gratis`;
   document.getElementById('mobile-bar-price').textContent = formatCLP(price);
   document.getElementById('mobile-bar-wa').href = waUrl;
 
-  // Panel de transferencia
   const transferAmount = document.getElementById('transfer-amount');
   if (transferAmount) transferAmount.textContent = formatCLP(price);
 
@@ -645,10 +675,12 @@ function openTransferFromMobileBar() {
 
 function copyTransferField(btn) {
   const value = btn.getAttribute('data-copy');
+  const label = btn.getAttribute('data-label') || 'Dato';
   copyTextToClipboard(value).then(() => {
     const prev = btn.textContent;
     btn.textContent = 'Copiado';
     btn.classList.add('copied');
+    showToast(`${label} copiado al portapapeles`);
     setTimeout(() => {
       btn.textContent = prev;
       btn.classList.remove('copied');
@@ -673,6 +705,7 @@ function copyAllTransferData(btn) {
   copyTextToClipboard(allText).then(() => {
     const prev = btn.textContent;
     btn.textContent = 'Datos copiados';
+    showToast('Todos los datos de transferencia copiados');
     setTimeout(() => {
       btn.textContent = prev;
     }, 1800);
@@ -684,6 +717,7 @@ function copyProductLink(btn) {
   copyTextToClipboard(window.location.href).then(() => {
     const prev = label.textContent;
     label.textContent = 'Enlace copiado';
+    showToast('Enlace del producto copiado');
     setTimeout(() => {
       label.textContent = prev;
     }, 1800);
@@ -692,7 +726,7 @@ function copyProductLink(btn) {
 
 function showLobby(pushHistory = true) {
   currentProduct = null;
-  document.title = 'Kaliber Chile — Herramientas y Tecnología con Envío Gratis';
+  document.title = 'Kaliber Chile — Herramientas y Tecnología · Edición Año Nuevo';
   if (pushHistory) updateBrowserUrl(null);
 
   document.getElementById('detail-view').classList.add('hidden');

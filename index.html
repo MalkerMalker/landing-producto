@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaliber Chile — Herramientas y Tecnología con Envío Gratis</title>
+  <title>Kaliber Chile — Herramientas y Tecnología · Edición Año Nuevo</title>
   <meta
     name="description"
-    content="Compra herramientas inalámbricas, drones y tecnología en Kaliber Chile. Envío gratis a todo Chile por Blue Express y Starken, pago por transferencia Mercado Pago y atención directa por WhatsApp."
+    content="Kaliber Chile: herramientas inalámbricas, drones y tecnología con precios rebajados de Año Nuevo. Envío gratis a todo Chile vía Blue Express y Starken, transferencia directa Mercado Pago y soporte por WhatsApp."
   />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:title" content="Kaliber Chile — Herramientas y Tecnología" />
   <meta
     property="og:description"
-    content="Envío gratis a todo Chile, despacho en 24–48 horas hábiles y compra directa por transferencia Mercado Pago o WhatsApp."
+    content="Precios rebajados por Año Nuevo hasta agotar stock. Envío gratis a todo Chile y pago directo por transferencia Mercado Pago."
   />
   <meta property="og:image" content="images/kit-taladro-bateria.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#141413" />
+  <meta name="theme-color" content="#183A30" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Barra superior operativa y de Año Nuevo -->
+  <!-- Cinta superior de temporada y operación -->
   <div class="top-strip">
     <div class="top-strip-inner">
-      <span class="top-strip-promo">Especial de Año Nuevo · Hasta 28% OFF</span>
-      <span class="top-strip-sep" aria-hidden="true">|</span>
+      <span class="top-strip-promo">Edición Año Nuevo · Hasta 28% OFF</span>
+      <span class="top-strip-sep" aria-hidden="true">/</span>
       <span>Envío gratis a todo Chile</span>
-      <span class="top-strip-sep" aria-hidden="true">|</span>
-      <span>Transferencia Mercado Pago</span>
+      <span class="top-strip-sep" aria-hidden="true">/</span>
+      <span>Transferencia directa Mercado Pago</span>
     </div>
   </div>
 
@@ -44,22 +44,25 @@
     <div class="container header-inner">
       <button type="button" class="brand-btn" onclick="showLobby()" aria-label="Ir al inicio de Kaliber">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#141413"/>
-          <path d="M19 16H27V29.5L40.5 16H50L34.8 31.2L50.5 48H40.6L27 33.4V48H19V16Z" fill="#FAF9F6"/>
-          <rect x="43" y="16" width="6" height="6" rx="1.5" fill="#D97706"/>
+          <rect width="64" height="64" rx="14" fill="#183A30"/>
+          <rect x="4" y="4" width="56" height="56" rx="10" stroke="#B47B38" stroke-opacity="0.45" stroke-width="1.5"/>
+          <path d="M19 16H26.5V30L40 16H49.2L34.4 31.2L50 48H40.5L26.5 33.2V48H19V16Z" fill="#F2EFE9"/>
+          <line x1="43" y1="16" x2="49" y2="16" stroke="#B47B38" stroke-width="3" stroke-linecap="round"/>
+          <rect x="44.5" y="19.5" width="4.5" height="4.5" rx="1" fill="#B47B38"/>
         </svg>
         <span class="brand-text">
           <span class="brand-name">Kaliber</span>
-          <span class="brand-sub">Chile</span>
+          <span class="brand-sub">Chile · Est. 2025</span>
         </span>
       </button>
 
       <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#catalogo" onclick="goToSection(event, 'catalogo')" class="nav-link nav-link-desktop">Catálogo</a>
         <a href="#como-comprar" onclick="goToSection(event, 'como-comprar')" class="nav-link nav-link-desktop">Cómo comprar</a>
-        <a href="#faq" onclick="goToSection(event, 'faq')" class="nav-link nav-link-desktop">Preguntas frecuentes</a>
+        <a href="#faq" onclick="goToSection(event, 'faq')" class="nav-link nav-link-desktop">FAQ</a>
         <a
           id="header-wa-link"
-          href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20quiero%20consultar%20por%20un%20producto."
+          href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20quiero%20consultar%20por%20los%20precios%20de%20A%C3%B1o%20Nuevo."
           target="_blank"
           rel="noopener noreferrer"
           class="btn-header-wa"
@@ -77,112 +80,151 @@
   <main>
     <div class="container">
       <!-- ==================== VISTA 1: CATÁLOGO ==================== -->
-      <section id="lobby-view">
-        <!-- Banner compacto de Año Nuevo -->
-        <div class="ny-banner" role="region" aria-label="Promoción de Año Nuevo">
-          <div class="ny-banner-copy">
-            <span class="ny-banner-tag mono">AÑO NUEVO 2027 · HASTA 28% OFF</span>
-            <h2>Precios rebajados por Año Nuevo</h2>
-            <p>
-              Ajustamos todo nuestro catálogo con descuentos de temporada hasta agotar stock. Todos los precios ya incluyen la rebaja y envío gratis a todo Chile.
-            </p>
-          </div>
-          <a href="#products-grid" class="ny-banner-cta">Ver ofertas</a>
-        </div>
-
-        <div class="store-intro">
-          <div class="intro-copy">
-            <h1>Herramientas y tecnología seleccionadas, con despacho a todo Chile.</h1>
-            <p>
-              Stock revisado antes de cada envío, transferencia directa a Mercado Pago y seguimiento por WhatsApp desde que compras hasta que recibes.
-            </p>
-          </div>
-
-          <div class="trust-bar">
-            <div class="trust-item">
-              <div class="trust-icon" aria-hidden="true">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7zM7.5 17a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm10 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
-                </svg>
-              </div>
-              <div>
-                <p class="trust-title">Envío gratis a todo Chile</p>
-                <p class="trust-sub">Blue Express, Starken o Chilexpress con seguimiento</p>
-              </div>
+      <section id="lobby-view" class="fade-in">
+        <!-- Hero arquitectónico de Año Nuevo -->
+        <div class="hero-frame" role="region" aria-label="Especial de Año Nuevo">
+          <div class="hero-inner">
+            <div>
+              <span class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                Año Nuevo 2027 · Precios rebajados
+              </span>
+              <h1 class="hero-title">
+                Herramientas y tecnología seleccionadas, a <em>precio de Año Nuevo</em>.
+              </h1>
+              <p class="hero-desc">
+                Rebajamos nuestro catálogo por cierre de temporada y lanzamiento de Año Nuevo hasta agotar stock. Todos los precios incluyen envío gratis a todo Chile y respaldo directo.
+              </p>
             </div>
 
-            <div class="trust-item">
-              <div class="trust-icon" aria-hidden="true">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                </svg>
+            <div class="hero-side">
+              <div class="hero-metrics">
+                <div class="hero-metric">
+                  <strong>-28%</strong>
+                  <span>Descuento activo</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>24–48h</strong>
+                  <span>Despacho Santiago</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>+135</strong>
+                  <span>Pedidos entregados</span>
+                </div>
               </div>
-              <div>
-                <p class="trust-title">Transferencia Mercado Pago</p>
-                <p class="trust-sub">Datos visibles en cada producto, sin intermediarios</p>
-              </div>
-            </div>
-
-            <div class="trust-item">
-              <div class="trust-icon" aria-hidden="true">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
-              </div>
-              <div>
-                <p class="trust-title">Compra protegida</p>
-                <p class="trust-sub">Cambio o solución directa ante fallas o daños de envío</p>
+              <div class="hero-actions">
+                <a href="#catalogo" class="btn-hero-primary">
+                  Explorar catálogo
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </a>
+                <a href="#como-comprar" class="btn-hero-ghost">Cómo comprar</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Grilla de productos -->
-        <div class="section-head">
-          <h2 class="section-title">Catálogo actual</h2>
-          <span id="catalog-count" class="section-meta mono"></span>
-        </div>
-
-        <div id="products-grid" class="products-grid">
-          <!-- Renderizado por app.js -->
-        </div>
-
-        <!-- Cómo comprar -->
-        <section id="como-comprar" class="steps-section">
-          <div class="section-head">
-            <h2 class="section-title">Cómo funciona tu compra</h2>
-            <span class="section-meta">Simple y directo</span>
+        <!-- Pilares de confianza -->
+        <div class="pillars-strip">
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7zM7.5 17a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm10 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="pillar-title">Envío gratis a todo Chile</p>
+              <p class="pillar-sub">Blue Express, Starken o Chilexpress con número de seguimiento</p>
+            </div>
           </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="pillar-title">Transferencia Mercado Pago</p>
+              <p class="pillar-sub">Datos bancarios visibles y copiables en cada ficha de producto</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="pillar-title">Compra protegida Kaliber</p>
+              <p class="pillar-sub">Control previo de calidad y solución directa por WhatsApp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 01 · Catálogo -->
+        <section id="catalogo">
+          <div class="section-header">
+            <div class="section-label-group">
+              <span class="section-index">01</span>
+              <h2 class="section-title">Catálogo disponible</h2>
+            </div>
+            <span id="catalog-count" class="section-meta"></span>
+          </div>
+
+          <div id="products-grid" class="products-grid">
+            <!-- Renderizado por app.js -->
+          </div>
+        </section>
+
+        <!-- 02 · Proceso de compra -->
+        <section id="como-comprar" class="block-section">
+          <div class="section-header">
+            <div class="section-label-group">
+              <span class="section-index">02</span>
+              <h2 class="section-title">Cómo funciona tu compra</h2>
+            </div>
+            <span class="section-meta">Directo, sin registros</span>
+          </div>
+
           <div class="steps-grid">
             <div class="step-card">
-              <span class="step-num">01</span>
-              <div>
-                <h3>Elige tu producto</h3>
-                <p>Revisa las especificaciones y haz clic en “Pagar por transferencia” para ver los datos de Mercado Pago.</p>
+              <div class="step-top">
+                <span class="step-num">01</span>
+                <span class="step-line" aria-hidden="true"></span>
               </div>
+              <h3>Revisa la ficha y elige cantidad</h3>
+              <p>Entra al producto para ver especificaciones técnicas, opiniones verificadas y el monto exacto con descuento de Año Nuevo.</p>
             </div>
+
             <div class="step-card">
-              <span class="step-num">02</span>
-              <div>
-                <h3>Transfiere y envía comprobante</h3>
-                <p>Copia los datos en un clic y mándanos tu comprobante junto con tu dirección de envío por WhatsApp.</p>
+              <div class="step-top">
+                <span class="step-num">02</span>
+                <span class="step-line" aria-hidden="true"></span>
               </div>
+              <h3>Transfiere a Mercado Pago</h3>
+              <p>Copia los datos bancarios en un toque y envíanos tu comprobante junto con tu dirección de envío directamente por WhatsApp.</p>
             </div>
+
             <div class="step-card">
-              <span class="step-num">03</span>
-              <div>
-                <h3>Recibe con seguimiento</h3>
-                <p>Despachamos en 24 a 48 horas hábiles desde Santiago y te compartimos el número de seguimiento.</p>
+              <div class="step-top">
+                <span class="step-num">03</span>
+                <span class="step-line" aria-hidden="true"></span>
               </div>
+              <h3>Despacho con seguimiento</h3>
+              <p>Revisamos tu pedido antes de embalarlo y despachamos desde Santiago en 24 a 48 horas hábiles con código de seguimiento.</p>
             </div>
           </div>
         </section>
 
-        <!-- Instagram -->
+        <!-- Comunidad Instagram -->
         <section class="social-banner">
           <div>
-            <h2>Síguenos en @kaliberchile</h2>
-            <p>Publicamos ingresos de stock, videos reales y novedades del catálogo en Instagram.</p>
+            <span class="social-kicker">Canal oficial</span>
+            <h2>Sigue a @kaliberchile en Instagram</h2>
+            <p>Publicamos reposiciones de stock, pruebas reales y nuevos ingresos del catálogo.</p>
           </div>
           <a
             href="https://www.instagram.com/kaliberchile/"
@@ -193,14 +235,18 @@
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
-            Ver Instagram
+            Visitar Instagram
           </a>
         </section>
 
-        <!-- Preguntas frecuentes -->
-        <section id="faq" class="faq-section">
-          <div class="section-head">
-            <h2 class="section-title">Preguntas frecuentes</h2>
+        <!-- 03 · Preguntas frecuentes -->
+        <section id="faq" class="block-section">
+          <div class="section-header">
+            <div class="section-label-group">
+              <span class="section-index">03</span>
+              <h2 class="section-title">Preguntas frecuentes</h2>
+            </div>
+            <span class="section-meta">Envíos, pagos y garantía</span>
           </div>
           <div id="faq-container-lobby" class="faq-list">
             <!-- Renderizado por app.js -->
@@ -209,7 +255,7 @@
       </section>
 
       <!-- ==================== VISTA 2: DETALLE DE PRODUCTO ==================== -->
-      <section id="detail-view" class="hidden">
+      <section id="detail-view" class="hidden fade-in">
         <div class="detail-topbar">
           <button type="button" class="back-btn" onclick="showLobby()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -227,7 +273,7 @@
         </div>
 
         <div class="detail-grid">
-          <!-- Columna izquierda: Galería + confianza -->
+          <!-- Columna izquierda: Galería + pilares -->
           <div class="detail-gallery-col">
             <div class="gallery-card">
               <span id="detail-discount-badge" class="badge-discount"></span>
@@ -244,20 +290,20 @@
               </div>
               <div class="shipping-mini-card">
                 <strong>24–48 h hábiles</strong>
-                <span>Despacho Santiago</span>
+                <span>Desde Santiago</span>
               </div>
               <div class="shipping-mini-card">
                 <strong>Compra protegida</strong>
-                <span>Garantía directa</span>
+                <span>Soporte directo</span>
               </div>
             </div>
           </div>
 
-          <!-- Columna derecha: Compra, transferencia, specs y garantía -->
+          <!-- Columna derecha: Información, precio, transferencia, specs y garantía -->
           <div class="detail-info">
             <div>
               <div class="detail-kicker">
-                <span id="detail-category-badge" class="card-category"></span>
+                <span id="detail-category-badge" class="card-cat-pill"></span>
                 <span id="detail-sku" class="detail-sku"></span>
                 <a href="#reviews-section" class="card-rating">
                   <span class="star">★</span> <span id="detail-rating-val"></span>
@@ -268,8 +314,9 @@
               <p id="detail-subtitle" class="detail-subtitle"></p>
             </div>
 
-            <!-- Precio -->
+            <!-- Caja de precio -->
             <div class="detail-price-box">
+              <span class="detail-promo-kicker">Precio especial · Edición Año Nuevo</span>
               <div class="detail-price-row">
                 <span id="detail-price" class="detail-price-now"></span>
                 <span id="detail-compare" class="detail-price-old"></span>
@@ -287,14 +334,14 @@
 
             <!-- Selector de cantidad -->
             <div class="qty-section">
-              <p class="qty-label">Cantidad</p>
+              <p class="qty-label">Selecciona cantidad</p>
               <div class="qty-grid">
                 <button type="button" id="bundle-btn-1" class="qty-option" onclick="selectBundle(1)">
                   <div class="qty-option-head">
                     <span>1 unidad</span>
                     <span id="bundle-price-1" class="mono"></span>
                   </div>
-                  <div class="qty-option-sub">Precio unitario con envío gratis</div>
+                  <div class="qty-option-sub">Precio rebajado con envío gratis</div>
                 </button>
 
                 <button type="button" id="bundle-btn-2" class="qty-option" onclick="selectBundle(2)">
@@ -339,7 +386,7 @@
               </a>
 
               <p class="payment-trust-note">
-                Atención directa al <strong class="mono">+56 9 3192 5956</strong> · Comprobantes a <a href="mailto:kaliberchile@gmail.com" style="text-decoration:underline;">kaliberchile@gmail.com</a>
+                Atención directa <strong class="mono">+56 9 3192 5956</strong> · Comprobantes a <a href="mailto:kaliberchile@gmail.com" style="text-decoration:underline;">kaliberchile@gmail.com</a>
               </p>
             </div>
 
@@ -353,18 +400,21 @@
             <!-- Garantía Kaliber -->
             <div class="info-panel">
               <h2>Garantía Kaliber — Compra protegida</h2>
-              <p>Todos los pedidos se revisan antes de despachar. Si surge cualquier problema al recibir, lo resolvemos directo por WhatsApp.</p>
+              <p>Todos los pedidos se revisan antes de despachar. Si surge cualquier inconveniente al recibir, lo resolvemos directo por WhatsApp.</p>
               <div id="detail-warranties" class="warranty-grid"></div>
             </div>
           </div>
         </div>
 
         <!-- Reseñas -->
-        <section id="reviews-section" class="reviews-section">
+        <section id="reviews-section" class="block-section">
           <div class="reviews-head">
             <div>
-              <h2 class="section-title">Opiniones de compradores</h2>
-              <p class="section-meta" id="reviews-buyers-summary" style="margin-top:4px;"></p>
+              <div class="section-label-group">
+                <span class="section-index">01</span>
+                <h2 class="section-title">Opiniones de compradores</h2>
+              </div>
+              <p class="section-meta" id="reviews-buyers-summary" style="margin:6px 0 0;"></p>
             </div>
             <div class="reviews-summary-box">
               <span id="reviews-avg" class="reviews-score"></span>
@@ -380,9 +430,12 @@
         </section>
 
         <!-- FAQ en detalle -->
-        <section class="faq-section">
-          <div class="section-head">
-            <h2 class="section-title">Preguntas frecuentes</h2>
+        <section class="block-section">
+          <div class="section-header">
+            <div class="section-label-group">
+              <span class="section-index">02</span>
+              <h2 class="section-title">Preguntas frecuentes</h2>
+            </div>
           </div>
           <div id="faq-container-detail" class="faq-list"></div>
         </section>
@@ -402,11 +455,22 @@
     </div>
   </div>
 
+  <!-- Toast de confirmación -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--ink);">Kaliber Chile</strong> · Despachos desde Santiago a todo el país.
+        <div class="footer-brand">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#183A30"/>
+            <path d="M19 16H26.5V30L40 16H49.2L34.4 31.2L50 48H40.5L26.5 33.2V48H19V16Z" fill="#F2EFE9"/>
+            <rect x="44.5" y="19.5" width="4.5" height="4.5" rx="1" fill="#B47B38"/>
+          </svg>
+          <strong>Kaliber Chile</strong>
+        </div>
+        <p class="footer-note">Despachos desde Santiago a todo Chile vía Blue Express, Starken y Chilexpress.</p>
       </div>
       <div class="footer-links">
         <a href="https://www.instagram.com/kaliberchile/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -419,7 +483,7 @@
   <!-- Botón flotante de WhatsApp (solo en catálogo) -->
   <a
     id="float-wa-link"
-    href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20necesito%20ayuda%20con%20un%20pedido."
+    href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20quiero%20consultar%20por%20los%20precios%20de%20A%C3%B1o%20Nuevo."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Contactar por WhatsApp"
