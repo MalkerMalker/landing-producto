@@ -1,35 +1,43 @@
 /* ==========================================================================
-   Kaliber Chile — Diseño limpio, formal y orientado a conversión
-   Inspirado en la paleta y claridad visual de Mercado Libre:
-   - Fondo: #ebebeb
-   - Tarjetas: #ffffff con sombras sutiles y radios de 6px–8px
-   - Cabecera: #ffe600 con texto #333333
-   - CTAs principales: #3483fa (hover #2968c8)
-   - Envío gratis, descuentos y garantías: #00a650
+   Kaliber Chile — Diseño limpio, formal y nítido
+   - Cabecera superior en morado sobrio (#3b1f63 / #2b174a)
+   - Modo Claro (#ebebeb / #ffffff) y Modo Oscuro (#121318 / #1b1d24)
+   - Mantiene proporciones, jerarquía y claridad visual orientada a conversión
    ========================================================================== */
 
 :root {
   --bg: #ebebeb;
   --surface: #ffffff;
   --surface-subtle: #f5f5f5;
+  --surface-hover: #fafafa;
+  --studio-bg: #ffffff;
 
-  --ml-yellow: #ffe600;
-  --ml-yellow-border: rgba(0, 0, 0, 0.08);
-  --ml-navy: #2d3277;
+  --top-strip-bg: #2b174a;
+  --header-bg: #3b1f63;
+  --header-border: rgba(255, 255, 255, 0.1);
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.8);
+  --header-accent: #e9d5ff;
+
+  --purple-accent: #5b3296;
+  --purple-soft: rgba(91, 50, 150, 0.1);
 
   --blue: #3483fa;
   --blue-hover: #2968c8;
   --blue-soft: rgba(65, 137, 230, 0.14);
   --blue-soft-hover: rgba(65, 137, 230, 0.22);
+  --qty-active-bg: #f6f9ff;
 
   --green: #00a650;
   --green-hover: #008c44;
   --green-soft: #e6f7ee;
-  --green-border: #b7e8cd;
 
-  --orange: #e65100;
+  --orange: #d95c14;
   --orange-soft: #fff3e8;
   --orange-border: #ffd6b3;
+
+  --mp-text: #007eb5;
+  --mp-soft: #e8f5fc;
 
   --ink: #333333;
   --ink-strong: #111111;
@@ -37,17 +45,68 @@
   --muted-light: #8c8c8c;
   --divider: #eeeeee;
   --border: #e5e5e5;
-  --border-strong: #cccccc;
+  --border-card: transparent;
 
   --radius-sm: 6px;
   --radius-md: 8px;
 
   --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
   --shadow-card-hover: 0 7px 16px 0 rgba(0, 0, 0, 0.12), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
-  --shadow-dropdown: 0 6px 16px 0 rgba(0, 0, 0, 0.1);
+  --shadow-dropdown: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --container: 1184px;
+}
+
+/* ==========================================================================
+   Modo Oscuro (nítido, sobrio y descansado para la vista)
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg: #121318;
+  --surface: #1b1d24;
+  --surface-subtle: #232631;
+  --surface-hover: #252834;
+  --studio-bg: #ffffff;
+
+  --top-strip-bg: #1d0f33;
+  --header-bg: #291647;
+  --header-border: rgba(255, 255, 255, 0.09);
+  --header-text: #f8f9fb;
+  --header-muted: rgba(248, 249, 251, 0.78);
+  --header-accent: #ddd6fe;
+
+  --purple-accent: #9f7aea;
+  --purple-soft: rgba(159, 122, 234, 0.16);
+
+  --blue: #5294ff;
+  --blue-hover: #3b82f6;
+  --blue-soft: rgba(82, 148, 255, 0.16);
+  --blue-soft-hover: rgba(82, 148, 255, 0.25);
+  --qty-active-bg: rgba(82, 148, 255, 0.12);
+
+  --green: #22c55e;
+  --green-hover: #16a34a;
+  --green-soft: rgba(34, 197, 94, 0.15);
+
+  --orange: #fb923c;
+  --orange-soft: rgba(251, 146, 60, 0.15);
+  --orange-border: rgba(251, 146, 60, 0.35);
+
+  --mp-text: #38bdf8;
+  --mp-soft: rgba(56, 189, 248, 0.15);
+
+  --ink: #e5e7ef;
+  --ink-strong: #f8f9fc;
+  --muted: #a1a6b8;
+  --muted-light: #7c8296;
+  --divider: #2a2d3a;
+  --border: #323646;
+  --border-card: #272a36;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.38);
+  --shadow-card-hover: 0 10px 24px -4px rgba(0, 0, 0, 0.52);
+  --shadow-dropdown: 0 10px 28px rgba(0, 0, 0, 0.55);
 }
 
 *, *::before, *::after {
@@ -70,6 +129,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 img {
@@ -106,16 +166,17 @@ a {
 }
 
 /* ==========================================================================
-   Cinta superior y Header estilo Mercado Libre (#ffe600)
+   Cinta superior y Header morado sobrio
    ========================================================================== */
 
 .top-strip {
-  background: var(--ml-yellow);
-  color: var(--ink);
+  background: var(--top-strip-bg);
+  color: var(--header-muted);
   font-size: 12px;
   font-weight: 400;
   padding: 7px 16px;
-  border-bottom: 1px solid var(--ml-yellow-border);
+  border-bottom: 1px solid var(--header-border);
+  transition: background-color 0.2s ease;
 }
 
 .top-strip-inner {
@@ -130,19 +191,20 @@ a {
 
 .top-strip-promo {
   font-weight: 600;
-  color: var(--ink-strong);
+  color: var(--header-accent);
 }
 
 .top-strip-sep {
-  color: rgba(51, 51, 51, 0.35);
+  opacity: 0.32;
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--ml-yellow);
-  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.1);
+  background: var(--header-bg);
+  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.16);
+  transition: background-color 0.2s ease;
 }
 
 .header-inner {
@@ -150,7 +212,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .brand-btn {
@@ -160,7 +222,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ml-navy);
+  color: var(--header-text);
 }
 
 .brand-mark {
@@ -181,33 +243,64 @@ a {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--ml-navy);
+  color: var(--header-text);
 }
 
 .brand-sub {
   font-size: 10.5px;
   font-weight: 500;
-  color: rgba(51, 51, 51, 0.78);
+  color: var(--header-muted);
 }
 
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 12px;
 }
 
 .nav-link {
   font-size: 13.5px;
   font-weight: 500;
-  color: rgba(51, 51, 51, 0.88);
+  color: var(--header-muted);
   transition: color 0.15s ease;
 }
 
 .nav-link:hover {
-  color: var(--ink-strong);
+  color: var(--header-text);
 }
 
 .nav-link-desktop {
+  display: none;
+}
+
+/* Botón selector de Modo Oscuro / Claro */
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--header-text);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.theme-toggle-label {
   display: none;
 }
 
@@ -215,25 +308,24 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--surface);
-  color: var(--ink);
+  background: #ffffff;
+  color: #222222;
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 13px;
   border-radius: var(--radius-sm);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
   transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-header-wa:hover {
-  background: #fafafa;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  background: #f4f4f6;
 }
 
 .btn-header-wa svg {
   width: 15px;
   height: 15px;
-  fill: var(--green);
+  fill: #00a650;
   flex-shrink: 0;
 }
 
@@ -242,7 +334,7 @@ a {
 }
 
 /* ==========================================================================
-   Main & Banner Promocional de Año Nuevo (limpio y formal)
+   Main & Banner Promocional de Año Nuevo
    ========================================================================== */
 
 main {
@@ -252,11 +344,13 @@ main {
 
 .hero-frame {
   background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-top: 3px solid var(--purple-accent);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  border-top: 4px solid var(--blue);
   margin-bottom: 18px;
   overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .hero-inner {
@@ -275,8 +369,8 @@ main {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--blue);
-  background: var(--blue-soft);
+  color: var(--purple-accent);
+  background: var(--purple-soft);
   padding: 4px 10px;
   border-radius: 4px;
 }
@@ -285,7 +379,7 @@ main {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--blue);
+  background: var(--purple-accent);
 }
 
 .hero-title {
@@ -300,7 +394,7 @@ main {
 
 .hero-title em {
   font-style: normal;
-  color: var(--blue);
+  color: var(--purple-accent);
 }
 
 .hero-desc {
@@ -389,16 +483,18 @@ main {
   background: var(--blue-soft-hover);
 }
 
-/* Barra blanca de beneficios (clásica de Mercado Libre) */
+/* Barra de beneficios */
 
 .pillars-strip {
   display: grid;
   grid-template-columns: 1fr;
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   margin-bottom: 32px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pillar-item {
@@ -416,7 +512,7 @@ main {
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--blue);
   display: flex;
@@ -439,7 +535,7 @@ main {
   margin: 0;
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--ink-strong);
   line-height: 1.25;
 }
 
@@ -487,7 +583,7 @@ main {
 }
 
 /* ==========================================================================
-   Grilla y Tarjetas de Producto (estilo Mercado Libre)
+   Grilla y Tarjetas de Producto
    ========================================================================== */
 
 .products-grid {
@@ -498,12 +594,13 @@ main {
 
 .product-card {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .product-card.is-available {
@@ -517,7 +614,7 @@ main {
 
 .product-card.is-sold-out {
   cursor: not-allowed;
-  opacity: 0.88;
+  opacity: 0.86;
 }
 
 .card-top-spec {
@@ -537,25 +634,26 @@ main {
 .card-cat-pill {
   font-size: 11px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--purple-accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .card-media-wrap {
-  padding: 8px 16px 14px;
+  padding: 10px 14px 14px;
   border-bottom: 1px solid var(--divider);
 }
 
 .card-media {
   position: relative;
-  background: #ffffff;
+  background: var(--studio-bg);
+  border-radius: var(--radius-sm);
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 10px;
+  padding: 12px;
 }
 
 .card-media img {
@@ -576,11 +674,11 @@ main {
 
 .badge-discount {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 8px;
+  right: 8px;
   z-index: 2;
-  background: var(--green-soft);
-  color: var(--green);
+  background: #e6f7ee;
+  color: #008c44;
   font-size: 11.5px;
   font-weight: 600;
   padding: 3px 8px;
@@ -589,15 +687,15 @@ main {
 
 .badge-stock {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: 8px;
+  left: 8px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: var(--orange-soft);
-  color: var(--orange);
-  border: 1px solid var(--orange-border);
+  background: #fff3e8;
+  color: #c2410c;
+  border: 1px solid #ffd6b3;
   font-size: 11px;
   font-weight: 600;
   padding: 3px 8px;
@@ -608,7 +706,7 @@ main {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--orange);
+  background: #c2410c;
   flex-shrink: 0;
 }
 
@@ -616,7 +714,7 @@ main {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.65);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -625,7 +723,7 @@ main {
 }
 
 .sold-out-stamp {
-  background: var(--ink);
+  background: #222222;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -633,13 +731,13 @@ main {
   text-transform: uppercase;
   padding: 7px 16px;
   border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .sold-out-sub {
   font-size: 11px;
   font-weight: 500;
-  color: var(--muted);
+  color: #555555;
 }
 
 .card-body {
@@ -694,7 +792,7 @@ main {
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--ink);
+  color: var(--ink-strong);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -730,7 +828,7 @@ main {
 }
 
 .price-block.is-muted {
-  opacity: 0.48;
+  opacity: 0.45;
 }
 
 .price-old {
@@ -767,7 +865,7 @@ main {
 }
 
 .card-cta.is-disabled {
-  background: #e5e5e5;
+  background: var(--surface-subtle);
   color: var(--muted-light);
 }
 
@@ -787,12 +885,14 @@ main {
 
 .step-card {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .step-top {
@@ -805,8 +905,8 @@ main {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: var(--blue-soft);
-  color: var(--blue);
+  background: var(--purple-soft);
+  color: var(--purple-accent);
   font-size: 12px;
   font-weight: 700;
   display: inline-flex;
@@ -838,12 +938,14 @@ main {
 .social-banner {
   margin-top: 32px;
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .social-kicker {
@@ -851,7 +953,7 @@ main {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--blue);
+  color: var(--purple-accent);
 }
 
 .social-banner h2 {
@@ -897,9 +999,11 @@ main {
 
 .faq-list {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .accordion-item + .accordion-item {
@@ -923,7 +1027,7 @@ main {
 }
 
 .accordion-trigger:hover {
-  background: #fafafa;
+  background: var(--surface-hover);
 }
 
 .accordion-icon {
@@ -951,7 +1055,7 @@ main {
 }
 
 /* ==========================================================================
-   Vista Detalle de Producto (Ficha formal estilo Mercado Libre)
+   Vista Detalle de Producto
    ========================================================================== */
 
 .detail-topbar {
@@ -1007,7 +1111,8 @@ main {
 }
 
 .gallery-card {
-  background: var(--surface);
+  background: var(--studio-bg);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 24px;
@@ -1035,7 +1140,7 @@ main {
   gap: 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid #eeeeee;
   overflow-x: auto;
 }
 
@@ -1043,7 +1148,7 @@ main {
   width: 60px;
   height: 60px;
   padding: 4px;
-  border: 1px solid var(--border);
+  border: 1px solid #e5e5e5;
   border-radius: var(--radius-sm);
   background: #ffffff;
   flex-shrink: 0;
@@ -1069,6 +1174,7 @@ main {
 
 .shipping-mini-card {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
   padding: 12px 10px;
@@ -1079,7 +1185,7 @@ main {
   display: block;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .shipping-mini-card span {
@@ -1103,6 +1209,7 @@ main {
 
 .detail-info > div:first-child {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 22px 24px 18px;
@@ -1140,6 +1247,7 @@ main {
 
 .detail-price-box {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 20px 24px;
@@ -1153,7 +1261,7 @@ main {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--blue);
+  color: var(--purple-accent);
 }
 
 .detail-price-row {
@@ -1204,9 +1312,10 @@ main {
 
 .stock-alert {
   background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-left: 3px solid var(--orange);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  border-left: 3px solid var(--orange);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -1226,7 +1335,7 @@ main {
 .stock-bar-track {
   width: 100%;
   height: 5px;
-  background: #f0f0f0;
+  background: var(--surface-subtle);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -1239,6 +1348,7 @@ main {
 
 .qty-section {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 18px 22px;
@@ -1250,7 +1360,7 @@ main {
 .qty-label {
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-strong);
   margin: 0;
 }
 
@@ -1275,7 +1385,7 @@ main {
 
 .qty-option.active {
   border: 2px solid var(--blue);
-  background: #f7faff;
+  background: var(--qty-active-bg);
 }
 
 .qty-option-head {
@@ -1309,6 +1419,7 @@ main {
 
 .cta-stack {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 20px 22px;
@@ -1372,7 +1483,7 @@ main {
 }
 
 .transfer-panel {
-  background: #fafafa;
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 18px;
@@ -1407,8 +1518,8 @@ main {
   flex-shrink: 0;
   font-size: 11px;
   font-weight: 600;
-  color: #007eb5;
-  background: #e8f5fc;
+  color: var(--mp-text);
+  background: var(--mp-soft);
   padding: 4px 10px;
   border-radius: 4px;
 }
@@ -1542,6 +1653,7 @@ main {
 
 .info-panel {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 22px 24px;
@@ -1631,6 +1743,7 @@ main {
   align-items: center;
   gap: 12px;
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 10px 16px;
@@ -1663,6 +1776,7 @@ main {
 
 .review-card {
   background: var(--surface);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 18px 20px;
@@ -1759,7 +1873,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.14);
 }
 
 .mobile-buy-price {
@@ -1815,8 +1929,9 @@ main {
   opacity: 0;
   pointer-events: none;
   z-index: 60;
-  background: var(--ink);
+  background: #222530;
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 13px;
   font-weight: 500;
   padding: 10px 18px;
@@ -1830,13 +1945,14 @@ main {
   transform: translate(-50%, 0);
 }
 
-/* Footer limpio blanco estilo Mercado Libre */
+/* Footer */
 
 .site-footer {
   background: var(--surface);
   color: var(--muted);
   padding: 28px 0;
   border-top: 1px solid var(--border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 body.has-mobile-bar .site-footer {
@@ -1921,6 +2037,14 @@ body.has-mobile-bar .site-footer {
 @media (min-width: 640px) {
   .nav-link-desktop {
     display: inline-block;
+  }
+
+  .header-nav {
+    gap: 18px;
+  }
+
+  .theme-toggle-label {
+    display: inline;
   }
 
   .header-wa-full {

@@ -17,8 +17,16 @@
   />
   <meta property="og:image" content="images/kit-taladro-bateria.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#FFE600" />
+  <meta name="theme-color" content="#3B1F63" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kaliber-theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -44,9 +52,10 @@
     <div class="container header-inner">
       <button type="button" class="brand-btn" onclick="showLobby()" aria-label="Ir al inicio de Kaliber">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#2D3277"/>
+          <rect width="64" height="64" rx="12" fill="#FFFFFF" fill-opacity="0.14"/>
+          <rect x="1" y="1" width="62" height="62" rx="11" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
           <path d="M19 16H26.5V30L40 16H49.2L34.4 31.2L50 48H40.5L26.5 33.2V48H19V16Z" fill="#FFFFFF"/>
-          <rect x="44" y="16" width="5.5" height="5.5" rx="1.5" fill="#FFE600"/>
+          <rect x="44" y="16" width="5.5" height="5.5" rx="1.5" fill="#C4B5FD"/>
         </svg>
         <span class="brand-text">
           <span class="brand-name">Kaliber</span>
@@ -58,6 +67,23 @@
         <a href="#catalogo" onclick="goToSection(event, 'catalogo')" class="nav-link nav-link-desktop">Catálogo</a>
         <a href="#como-comprar" onclick="goToSection(event, 'como-comprar')" class="nav-link nav-link-desktop">Cómo comprar</a>
         <a href="#faq" onclick="goToSection(event, 'faq')" class="nav-link nav-link-desktop">FAQ</a>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="Cambiar a modo oscuro"
+          title="Cambiar tema claro / oscuro"
+        >
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle-label">Oscuro</span>
+        </button>
         <a
           id="header-wa-link"
           href="https://wa.me/56931925956?text=Hola%20Kaliber%2C%20quiero%20consultar%20por%20los%20precios%20de%20A%C3%B1o%20Nuevo."
@@ -462,9 +488,9 @@
       <div>
         <div class="footer-brand">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="12" fill="#2D3277"/>
+            <rect width="64" height="64" rx="12" fill="#3B1F63"/>
             <path d="M19 16H26.5V30L40 16H49.2L34.4 31.2L50 48H40.5L26.5 33.2V48H19V16Z" fill="#FFFFFF"/>
-            <rect x="44" y="16" width="5.5" height="5.5" rx="1.5" fill="#FFE600"/>
+            <rect x="44" y="16" width="5.5" height="5.5" rx="1.5" fill="#C4B5FD"/>
           </svg>
           <strong>Kaliber Chile</strong>
         </div>

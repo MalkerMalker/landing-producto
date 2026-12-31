@@ -775,6 +775,48 @@ function renderFaq(containerId) {
 }
 
 /* ==========================================================================
+   Modo Claro / Modo Oscuro
+   ========================================================================== */
+
+function syncThemeUI(theme) {
+  const isDark = theme === 'dark';
+  const btn = document.getElementById('theme-toggle-btn');
+  const moon = document.getElementById('theme-icon-moon');
+  const sun = document.getElementById('theme-icon-sun');
+  const label = document.getElementById('theme-toggle-label');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  if (moon && sun) {
+    moon.classList.toggle('hidden', isDark);
+    sun.classList.toggle('hidden', !isDark);
+  }
+  if (label) {
+    label.textContent = isDark ? 'Claro' : 'Oscuro';
+  }
+  if (btn) {
+    btn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  }
+  if (metaTheme) {
+    metaTheme.setAttribute('content', isDark ? '#24143D' : '#3B1F63');
+  }
+}
+
+function toggleTheme() {
+  const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isCurrentlyDark ? 'light' : 'dark';
+  if (next === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  try {
+    localStorage.setItem('kaliber-theme', next);
+  } catch (e) {}
+  syncThemeUI(next);
+  showToast(next === 'dark' ? 'Modo oscuro activado' : 'Modo claro activado');
+}
+
+/* ==========================================================================
    Inicialización
    ========================================================================== */
 
@@ -788,6 +830,7 @@ window.addEventListener('popstate', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  syncThemeUI(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   initAnalytics();
   renderLobby();
   renderFaq('faq-container-lobby');
