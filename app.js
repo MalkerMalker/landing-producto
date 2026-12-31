@@ -258,9 +258,9 @@ const PRODUCTS = [
     rating: 4.9,
     buyers: 42,
     price1: 16990,
-    compare1: 22990,
+    compare1: null,
     price2: 30990,
-    compare2: 45980,
+    compare2: 33980,
     subtitle: 'Diseño vertical ergonómico que mantiene una postura natural de la muñeca en oficina, estudio y teletrabajo.',
     description:
       'Reduce la fatiga y la tensión en la muñeca durante jornadas largas frente al computador. Su formato vertical inalámbrico ofrece un agarre natural y desplazamiento preciso con sensor óptico.',
@@ -474,9 +474,9 @@ const PRODUCTS = [
     rating: 4.8,
     buyers: 63,
     price1: 9900,
-    compare1: 13500,
+    compare1: null,
     price2: 17990,
-    compare2: 27000,
+    compare2: 19800,
     subtitle: 'Sofá inflable liviano y alargado, fácil de inflar y guardar para playa, camping, piscina y parques.',
     description:
       'Descansa cómodo donde vayas sin cargar sillas pesadas. Su diseño ergonómico y alargado se infla en segundos y se guarda de forma compacta para llevar a camping, playa, piscina o paseos al aire libre.',
@@ -768,7 +768,8 @@ function renderLobby() {
   }
 
   grid.innerHTML = filtered.map(p => {
-    const discountPct = getDiscountPercent(p.price1, p.compare1);
+    const hasDiscount = Boolean(p.compare1 && p.compare1 > p.price1);
+    const discountPct = hasDiscount ? getDiscountPercent(p.price1, p.compare1) : 0;
     const isOut = Boolean(p.outOfStock);
     const coverImage = p.images[0];
     const photoCount = p.images ? p.images.length : 1;
@@ -777,7 +778,7 @@ function renderLobby() {
       ? `<span class="badge-stock"><span class="pulse-dot"></span>${p.stockBadge}</span>`
       : '';
 
-    const discountBadgeHtml = isOut
+    const discountBadgeHtml = isOut || !hasDiscount
       ? ''
       : `<span class="badge-discount">-${discountPct}%</span>`;
 
@@ -839,7 +840,7 @@ function renderLobby() {
 
           <div class="card-footer">
             <div class="price-block ${isOut ? 'is-muted' : ''}">
-              <span class="price-old">${formatCLP(p.compare1)}</span>
+              ${hasDiscount ? `<span class="price-old">${formatCLP(p.compare1)}</span>` : ''}
               <span class="price-now">${formatCLP(p.price1)}</span>
             </div>
             ${
@@ -1096,19 +1097,56 @@ function selectBundle(qty) {
   const isOne = qty === 1;
   const price = isOne ? currentProduct.price1 : currentProduct.price2;
   const compare = isOne ? currentProduct.compare1 : currentProduct.compare2;
-  const saving = compare - price;
-  const discountPct = getDiscountPercent(price, compare);
+  const hasDiscount = Boolean(compare && compare > price);
+  const saving = hasDiscount ? compare - price : 0;
+  const discountPct = hasDiscount ? getDiscountPercent(price, compare) : 0;
 
   document.getElementById('detail-price').textContent = formatCLP(price);
-  document.getElementById('detail-compare').textContent = formatCLP(compare);
-  document.getElementById('detail-saving').textContent = `Ahorras ${formatCLP(saving)} (-${discountPct}%)`;
-  document.getElementById('detail-discount-badge').textContent = `-${discountPct}%`;
+
+  const compareEl = document.getElementById('detail-compare');
+  const savingEl = document.getElementById('detail-saving');
+  const badgeEl = document.getElementById('detail-discount-badge');
+  const promoKickerEl = document.getElementById('detail-promo-kicker');
+  const bundleSub1El = document.getElementById('bundle-sub-1');
+
+  const unitHasDiscount = Boolean(currentProduct.compare1 && currentProduct.compare1 > currentProduct.price1);
+  if (bundleSub1El) {
+    bundleSub1El.textContent = unitHasDiscount
+      ? 'Precio rebajado con envío gratis'
+      : 'Precio regular con envío gratis';
+  }
+
+  if (hasDiscount) {
+    compareEl.textContent = formatCLP(compare);
+    compareEl.classList.remove('hidden');
+    savingEl.textContent = `Ahorras ${formatCLP(saving)} (-${discountPct}%)`;
+    savingEl.classList.remove('hidden');
+    badgeEl.textContent = `-${discountPct}%`;
+    badgeEl.classList.remove('hidden');
+    if (promoKickerEl) {
+      promoKickerEl.textContent = isOne
+        ? 'Precio especial · Edición Año Nuevo'
+        : 'Pack ahorro · 2 unidades';
+    }
+  } else {
+    compareEl.textContent = '';
+    compareEl.classList.add('hidden');
+    savingEl.textContent = '';
+    savingEl.classList.add('hidden');
+    badgeEl.textContent = '';
+    badgeEl.classList.add('hidden');
+    if (promoKickerEl) {
+      promoKickerEl.textContent = 'Precio regular · Envío gratis incluido';
+    }
+  }
 
   document.getElementById('bundle-btn-1').classList.toggle('active', isOne);
   document.getElementById('bundle-btn-2').classList.toggle('active', !isOne);
 
   const unitLabel = qty === 1 ? 'unidad' : 'unidades';
-  const waMsg = `Hola Kaliber! Quiero aprovechar el precio de Año Nuevo: ${currentProduct.name} (${qty} ${unitLabel}) por ${formatCLP(price)}. ¿Cómo coordinamos el envío?`;
+  const waMsg = hasDiscount
+    ? `Hola Kaliber! Quiero aprovechar el precio especial: ${currentProduct.name} (${qty} ${unitLabel}) por ${formatCLP(price)}. ¿Cómo coordinamos el envío?`
+    : `Hola Kaliber! Quiero pedir: ${currentProduct.name} (${qty} ${unitLabel}) por ${formatCLP(price)}. ¿Cómo coordinamos el envío?`;
   const waUrl = buildWhatsAppUrl(waMsg);
 
   document.getElementById('detail-wa-btn').href = waUrl;
